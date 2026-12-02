@@ -400,6 +400,7 @@ class MarginFinancingLabChecks(unittest.TestCase):
         self.assertEqual(re.findall(r'<span class="tag">(.*?)</span>', card), expected_tags)
         self.assertEqual(re.findall(r'<a\b[^>]*href="([^"]+)"', card), [
             "/case-studies/margin-and-financing-lab.html",
+            "/demos/mfl-console/",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
@@ -427,6 +428,7 @@ class MarginFinancingLabChecks(unittest.TestCase):
         self.assertTrue((ROOT / "assets" / "img" / "margin-and-financing-lab-thumb.svg").is_file())
         self.assertEqual(PAGE.cards[[c["title"] for c in PAGE.cards].index("Margin and financing lab")]["links"], [
             "/case-studies/margin-and-financing-lab.html",
+            "/demos/mfl-console/",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
@@ -643,6 +645,137 @@ class PrivateCreditAllocationEngineChecks(unittest.TestCase):
             ("Case study", "https://kakali-bandyopadhyay.github.io/case-studies/private-credit-allocation-engine.html"),
             ("Code", "https://github.com/kakali-bandyopadhyay/private-credit-allocation-engine"),
         ])
+
+
+class MflConsoleDemoChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.demo = ROOT / "demos" / "mfl-console"
+        cls.index_path = cls.demo / "index.html"
+        cls.index = cls.index_path.read_text(encoding="utf-8") if cls.index_path.is_file() else ""
+        cls.lab = ROOT.parent / "margin-and-financing-lab"
+        cls.source_data = cls.lab / "ui" / "public" / "data"
+        cls.case_path = ROOT / "case-studies" / "margin-and-financing-lab.html"
+        cls.case = cls.case_path.read_text(encoding="utf-8")
+
+    def test_demo_index_favicons_and_asset_paths(self):
+        self.assertTrue(self.index_path.is_file())
+        parser = PageParser()
+        parser.feed(self.index)
+        favicon_tags = [
+            ("icon", "/assets/favicon-32x32.png"),
+            ("apple-touch-icon", "/assets/apple-touch-icon.png"),
+        ]
+        self.assertEqual(parser.icon_tags, favicon_tags)
+
+        class ResourceParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.resources = []
+
+            def handle_starttag(self, tag, attrs):
+                self.resources.extend(value for name, value in attrs if name in ("src", "href") and value)
+
+        resources = ResourceParser()
+        resources.feed(self.index)
+        favicon_hrefs = {href for _, href in favicon_tags}
+        for href in resources.resources:
+            if href in favicon_hrefs:
+                self.assertTrue((ROOT / href.lstrip("/")).is_file(), href)
+                continue
+            self.assertTrue(href.startswith("./"), f"Expected relative demo asset: {href}")
+            target = (self.demo / urlsplit(href).path).resolve()
+            self.assertTrue(target.is_relative_to(self.demo.resolve()), href)
+            self.assertTrue(target.is_file(), href)
+
+    def test_data_names_and_bytes_match_source_repo(self):
+        demo_data = self.demo / "data"
+        self.assertTrue(demo_data.is_dir())
+        source_files = {path.name: path for path in self.source_data.iterdir() if path.is_file()}
+        demo_files = {path.name: path for path in demo_data.iterdir() if path.is_file()}
+        self.assertEqual(len(source_files), 17)
+        self.assertEqual(set(demo_files), set(source_files))
+        for name, source in source_files.items():
+            self.assertEqual(demo_files[name].read_bytes(), source.read_bytes(), name)
+
+    def test_bundle_footer_links_and_repo_file_provenance(self):
+        bundles = sorted((self.demo / "assets").glob("*.js"))
+        self.assertTrue(bundles, "No JavaScript bundle found")
+        bundle = "\n".join(path.read_text(encoding="utf-8") for path in bundles)
+        footer_hrefs = [
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
+            "/case-studies/margin-and-financing-lab.html",
+        ]
+        for href in footer_hrefs:
+            self.assertIn(href, bundle)
+        blob_paths = re.findall(
+            r"https://github\.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/([A-Za-z0-9_./-]+)",
+            bundle,
+        )
+        self.assertTrue(blob_paths)
+        for relative in blob_paths:
+            self.assertTrue((self.lab / Path(*relative.split("/"))).is_file(), relative)
+
+    def test_no_secrets_maps_or_unqualified_validated(self):
+        files = [path for path in self.demo.rglob("*") if path.is_file()]
+        self.assertTrue(files)
+        for path in files:
+            raw = path.read_bytes()
+            lower = raw.lower()
+            relative = path.relative_to(self.demo)
+            self.assertNotEqual(path.suffix.lower(), ".map", relative)
+            self.assertNotIn(b"sk-", lower.replace(b"mask-type", b""), relative)
+            for token in (b"api_key", b".env", b"803.36"):
+                self.assertNotIn(token, lower, f"{relative} contains {token.decode()}")
+            without_notice = re.sub(rb"\bnot validated\b", b"", lower)
+            self.assertIsNone(re.search(rb"\bvalidated\b", without_notice), relative)
+
+    def test_firm_term_scan_covers_all_text_files(self):
+        terms = [
+            term.strip()
+            for term in (ROOT / "checks" / "scan-terms.local.txt").read_text(encoding="utf-8").splitlines()
+            if term.strip()
+        ]
+        for path in self.demo.rglob("*"):
+            if not path.is_file():
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            for term in terms:
+                self.assertNotIn(term, text, f"{term} in {path.relative_to(self.demo)}")
+
+    def test_link_orders_hero_button_and_demo_route(self):
+        expected_panel_links = [
+            "case-studies/margin-and-financing-lab.html",
+            "/demos/mfl-console/",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
+        ]
+        self.assertEqual(PAGE.panels["quant"]["links"], expected_panel_links)
+        expected_grid_links = expected_panel_links.copy()
+        expected_grid_links[0] = "/case-studies/margin-and-financing-lab.html"
+        grid_card = next(
+            card for card in PAGE.cards
+            if card["tracks"] == ["quant", "data", "engineering"] and card["title"] == "Margin and financing lab"
+        )
+        self.assertEqual(grid_card["links"], expected_grid_links)
+
+        actions = re.search(r'<p class="cs-actions">(.*?)</p>', self.case, re.S).group(1)
+        buttons = re.findall(r'<a\b([^>]*)>(.*?)</a>', actions, re.S)
+        button_data = []
+        for attributes, text in buttons:
+            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', attributes))
+            button_data.append((attrs.get("class"), attrs.get("href"), re.sub(r"\s+", " ", text).strip()))
+        self.assertEqual(button_data[0][1:], (
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
+            "Read the model document",
+        ))
+        self.assertEqual(button_data[1], ("cs-btn", "/demos/mfl-console/", "Console"))
+        self.assertEqual(self.demo / "index.html", ROOT / "demos" / "mfl-console" / "index.html")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

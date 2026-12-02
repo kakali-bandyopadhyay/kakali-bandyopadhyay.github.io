@@ -1,3 +1,4 @@
 screenshots/
 screenshots/
 checks/scan-terms.local.txt
+__pycache__/
