@@ -706,6 +706,7 @@ class MflConsoleDemoChecks(unittest.TestCase):
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
             "/case-studies/margin-and-financing-lab.html",
+            "/?track=quant",
         ]
         for href in footer_hrefs:
             self.assertIn(href, bundle)
