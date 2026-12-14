@@ -140,19 +140,16 @@
         <a href="https://github.com/kakali-bandyopadhyay/vol-forecast-lab/blob/main/EVIDENCE.md">Evidence</a>
         <a href="https://github.com/kakali-bandyopadhyay/vol-forecast-lab">Code</a>
       </p>
-      <p class="hf-demo-cta"><a class="hf-demo-button" href="#forecast-lab-demo">Explore interactive demo ↓</a><span>🤗 Hugging Face Space · synthetic data</span></p>
+      <p class="hf-demo-cta"><a class="hf-demo-button" href="https://huggingface.co/spaces/KakaliBuilds/vol-forecast-lab-demo" target="_blank" rel="noopener noreferrer">Open interactive demo ↗</a><span>🤗 Hugging Face Space · synthetic data</span></p>
     </div>
   </div>
-  <section class="hf-demo-panel" id="forecast-lab-demo" aria-labelledby="hf-demo-title" data-space-live="true">
+  <section class="hf-demo-panel" id="forecast-lab-demo" aria-labelledby="hf-demo-title">
     <h2 id="hf-demo-title">Forecast Lab — interactive demo</h2>
     <p class="hf-demo-notice"><strong>SYNTHETIC — not market data.</strong> Research demonstration only; not investment advice or a trading system.</p>
-    <p class="hf-demo-status" id="hf-demo-status">Live on Hugging Face ZeroGPU. It serves precomputed synthetic forecasts only. First load or interaction may wait for a GPU allocation and can use the Space's ZeroGPU quota.</p>
-    <p><a class="hf-demo-button" id="hf-demo-open" href="https://github.com/kakali-bandyopadhyay/vol-forecast-lab/blob/main/docs/huggingface-space-spec.md">View the implementation spec ↗</a></p>
+    <p class="hf-demo-status">The interactive demo opens on Hugging Face. Sign in there to use ZeroGPU controls; each interaction uses your daily ZeroGPU quota. The preview below shows the interface.</p>
+    <p><a class="hf-demo-button" href="https://huggingface.co/spaces/KakaliBuilds/vol-forecast-lab-demo" target="_blank" rel="noopener noreferrer">Open the interactive demo ↗</a></p>
     <div class="hf-demo-preview" id="hf-demo-preview">
       <img src="assets/img/forecast-lab-demo-mockup.png" alt="Preview mockup of the synthetic Forecast Lab Space, with an origin-date selector, model comparison chart, descriptive loss table and provenance details">
-    </div>
-    <div class="hf-demo-frame-wrap" id="hf-demo-frame" hidden>
-      <iframe title="Forecast Lab synthetic forecast explorer on Hugging Face" data-src="https://kakalibuilds-vol-forecast-lab-demo.hf.space/?__theme=light" loading="lazy" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <noscript><p><a href="https://huggingface.co/spaces/KakaliBuilds/vol-forecast-lab-demo">Open the Forecast Lab interactive demo on Hugging Face</a></p></noscript>
   </section>
@@ -405,21 +402,6 @@ const validTracks = new Set(filters.map((button) => button.dataset.trackFilter).
 const cards = [...document.querySelectorAll(".grid [data-tracks]")];
 const featuredPanels = [...document.querySelectorAll("[data-feature-panel]")];
 const buildsHeading = document.querySelector("#other-builds");
-const hfDemoPanel = document.querySelector("#forecast-lab-demo");
-if (hfDemoPanel?.dataset.spaceLive === "true") {
-  const frame = document.querySelector("#hf-demo-frame");
-  const iframe = frame.querySelector("iframe");
-  iframe.src = iframe.dataset.src;
-  frame.hidden = false;
-  document.querySelector("#hf-demo-preview").hidden = true;
-  document.querySelector("#hf-demo-status").textContent = "Explore saved synthetic forecasts and model comparisons. The Space runs on ZeroGPU, so first load and interactive requests may wait for GPU allocation and use the Space's ZeroGPU quota.";
-  const openLink = document.querySelector("#hf-demo-open");
-  openLink.href = iframe.dataset.src.split("?")[0];
-  openLink.textContent = "Open interactive demo ↗";
-  openLink.target = "_blank";
-  openLink.rel = "noopener noreferrer";
-}
-
 function trackFromLocation() {
   const url = new URL(window.location.href);
   if (url.searchParams.has("track")) {
