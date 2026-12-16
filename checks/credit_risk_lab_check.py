@@ -122,7 +122,7 @@ class CreditRiskLabCheck(unittest.TestCase):
     def test_required_case_study_structure_and_copy(self):
         self.assertIn('<title>Which credit limits break, and what is driving it? · case study</title>', CASE)
         self.assertIn('<link rel="stylesheet" href="../assets/style.css?v=20261119p1">', CASE)
-        self.assertNotIn(".cs-hero{background:", CASE)
+        self.assertIn(".cs-hero{background:linear-gradient(135deg,#1b2a3d 0%,#33506f 55%,#4a6f95 100%)}", CASE)
         self.assertIn('<nav><a href="/?track=quant">← Portfolio</a></nav>', CASE)
         self.assertIn('<h1>Which credit limits break, what is driving them – and can an AI explanation be trusted?</h1>', CASE)
         for section in ("1. Risk results", "2. Limits and breaches", "3. The breach agent", "4. CLO waterfall", "5. The platform", "6. How the numbers are checked", "7. What it does not claim"):
