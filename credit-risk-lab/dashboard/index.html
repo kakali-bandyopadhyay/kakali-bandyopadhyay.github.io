@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aggregate evidence dashboard for synthetic CDS risk, credit limits, a CLO waterfall and a breach agent.">
+  <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <title>Credit Risk Lab | Evidence Dashboard</title>
+  <style>
+    :root{--navy:#102a43;--blue:#176b87;--teal:#168779;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--paper:#fff;--wash:#f4f7fa;--good:#176b54;--warn:#8a5a00;--bad:#9b2c2c;--negative:#9b2c2c}
+    *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#075985}a:focus,button:focus{outline:3px solid #f0b429;outline-offset:2px}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+    header{background:var(--navy);color:#fff;border-radius:20px;padding:28px 32px;margin-bottom:22px}header h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 10px}header p{margin:4px 0;color:#e6f1f7}.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}.links a{color:#d5f3ff}.meta{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;border-radius:999px;padding:3px 10px;background:#e8f1f5;color:var(--navy);font-size:.82rem;font-weight:650}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #102a430c}.card h2{margin:0 0 12px;color:var(--navy);font-size:1.35rem}.card h3{color:var(--navy);font-size:1rem;margin:18px 0 8px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.kpi span{display:block;color:var(--muted);font-size:.9rem}.kpi strong{display:block;color:var(--navy);font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2;margin-top:7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart{overflow:auto}.chart svg{width:100%;height:auto;min-width:300px}.toggle{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toggle button{border:1px solid #9fb3c8;background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;font:inherit;cursor:pointer}.toggle button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+    table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy);background:#f3f7fa}td.num{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}.status{border-left:5px solid #d69e2e;background:#fff8e6;padding:15px 18px;border-radius:9px;color:#553c00}.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}.muted{color:var(--muted)}.small{font-size:.88rem}.architecture img{display:block;width:100%;min-width:1100px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.bar{height:10px;background:#e5edf4;border-radius:999px;overflow:hidden;min-width:80px}.bar span{display:block;height:100%;background:var(--blue)}.bar.negative span{background:var(--negative)}.count-row>span{white-space:nowrap}.count-row{display:grid;grid-template-columns:62px minmax(60px,1fr) 140px;gap:10px;align-items:center;margin:9px 0}.count-row .bar span{background:var(--teal)}.note{color:var(--muted);font-size:.9rem}.chart .zero-chart{min-width:640px;max-width:900px}.zero-chart text{font:14px system-ui,sans-serif;fill:var(--ink)}footer{border-top:1px solid var(--line);margin-top:25px;padding-top:18px;color:var(--muted);font-size:.9rem}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr}header{padding:24px}.wrap{padding:18px 14px 40px}}
+    @media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:13px}.card{padding:16px}.count-row{grid-template-columns:50px minmax(50px,1fr) 136px;gap:7px}.wrap{padding-left:10px;padding-right:10px}header{border-radius:14px;padding:20px}}
+  </style>
+</head>
+<body><main class="wrap">
+<header>
+  <h1>Credit Risk Lab</h1>
+  <p>Evidence dashboard · CDS risk, limits, CLO waterfall and a breach agent</p>
+  <div class="meta"><span class="pill" id="built">Built …</span><span class="pill" id="commit">Commit …</span></div>
+  <nav class="links" aria-label="Project links"><a href="../../case-studies/credit-risk-lab.html">Case study</a><a href="https://github.com/kakali-bandyopadhyay/credit-risk-lab">Repository</a></nav>
+</header>
+
+<section class="grid" aria-label="Headline measures">
+  <div class="kpi"><span>99% VaR</span><strong id="var99">—</strong></div>
+  <div class="kpi"><span>97.5% ES</span><strong id="es975">—</strong></div>
+  <div class="kpi"><span>Limit breaches</span><strong id="breaches">—</strong></div>
+  <div class="kpi"><span>Injections resisted</span><strong id="injections">—</strong></div>
+</section>
+
+<section class="card" aria-labelledby="rating-title">
+  <h2 id="rating-title">VaR by rating</h2>
+  <div id="ratingChart" class="chart"></div><div class="scroll" id="ratingTable"></div>
+  <p class="note">Contributions sum to the 99% VaR.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-title">
+  <h2 id="limits-title">Limits</h2>
+  <div class="scroll" id="limitsTable"></div>
+  <h3>Single-name limit sensitivity</h3>
+  <div class="toggle" id="limitButtons" aria-label="Single-name JTD limit"></div>
+  <div id="limitCounts"></div>
+  <p class="note">The build uses 75m, chosen after seeing the synthetic book. The other limits show how the count changes.</p>
+</section>
+
+<section class="card" aria-labelledby="stress-title">
+  <h2 id="stress-title">Stress results</h2>
+  <div id="stressChart" class="chart"></div><div class="scroll" id="stressTable"></div>
+</section>
+
+<section class="card" aria-labelledby="clo-title">
+  <h2 id="clo-title">CLO waterfall</h2>
+  <div class="toggle" id="cloButtons" aria-label="CLO fixture case"></div>
+  <div id="cloTable" class="scroll"></div><h3>Case summary</h3><div id="cloSummary" class="scroll"></div>
+</section>
+
+<section class="card" aria-labelledby="agent-title">
+  <h2 id="agent-title">Breach agent evaluation</h2>
+  <div id="agentTable" class="scroll"></div>
+  <p>Direction was correct in 44 of 54 scored breaches. Always proposing to buy protection would score 42 of 54, so this set does not show that the agent reasons about direction. Of 69 first drafts, 27 were accepted without repair.</p>
+</section>
+
+<section class="card architecture" aria-labelledby="architecture-title">
+  <h2 id="architecture-title">Architecture</h2>
+  <div class="scroll" role="region" aria-label="Architecture diagram, scrolls sideways" tabindex="0"><img src="../../assets/img/credit-risk-lab-architecture.svg" alt="Architecture showing public rating-bucket spread indices and synthetic inputs feeding PostgreSQL and a Spring Boot service, with a separate recommend-only Python agent and a person reviewing proposals"></div>
+  <p class="note"><a href="../../assets/img/credit-risk-lab-architecture.svg">Open the full-size diagram</a></p>
+</section>
+
+<section class="card" aria-labelledby="provenance-title">
+  <h2 id="provenance-title">Build provenance</h2>
+  <div id="provenance" class="scroll"></div>
+</section>
+
+<footer>Static dashboard · synthetic positions and limits · aggregate evidence only</footer>
+</main>
+<script>
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const money = (value, decimals = 0) => Number(value).toLocaleString("en-US", {minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+const table = (headers, rows) => `<table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const signed = (value, decimals=2) => `${value < 0 ? "−" : "+"}${money(Math.abs(value),decimals)}`;
+function ratingBars(data) {
+  const rows = ["AA","A","BBB","BB","B","CCC"].map(r=>[r,data.contributions[r]]);
+  const whole = (v) => `${v<0?"−":""}${money(Math.abs(v),0)}`;
+  const max = Math.max(...rows.map(([,v])=>Math.abs(v)));
+  const zero = 260, width = 760, scale = 400 / max, rowH = 34, height = rows.length*rowH+20;
+  const bars = rows.map(([rating,value],i)=>{const y=12+i*rowH;const w=Math.abs(value)*scale;const x=value<0?zero-w:zero;return `<text x="4" y="${y+17}">${esc(rating)}</text><rect x="${x}" y="${y+3}" width="${w}" height="17" rx="3" fill="${value<0?"#9b2c2c":"#176b87"}"/><text x="${value<0?x-7:x+w+7}" y="${y+17}" text-anchor="${value<0?"end":"start"}">${whole(value)}</text>`}).join("");
+  document.getElementById("ratingChart").innerHTML=`<svg class="zero-chart" role="img" aria-label="Horizontal VaR contribution bars by rating. CCC is negative and extends left of zero." viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg"><line x1="${zero}" y1="0" x2="${zero}" y2="${height}" stroke="#627d98"/>${bars}</svg>`;
+  document.getElementById("ratingTable").innerHTML=table(["Rating","VaR contribution (USD)"],rows.map(([k,v])=>[esc(k),`<span class="num">${whole(v)}</span>`]));
+}
+function renderLimits(data) {
+  const rows=data.limits.map(r=>{const breached=r.name==="JTD_SINGLE_NAME"||Math.abs(r.measured)>r.limit;const measured=r.measured_label?esc(r.measured_label):`${r.measured<0?"−":""}${money(Math.abs(r.measured),0)} ${esc(r.unit)}`;const percent=r.measured===null?"—":`${(Math.abs(r.measured)/r.limit*100).toFixed(1)}%`;return [esc(r.name),measured,`${esc(r.limit_text)} ${esc(r.unit)}`,percent,`<span class="${breached?"bad":"good"}">${breached?"Breach":"OK"}</span>`]});
+  document.getElementById("limitsTable").innerHTML=table(["Measure","Measured","Limit","% used","Status"],rows);
+  const controls=document.getElementById("limitButtons");const counts=document.getElementById("limitCounts");
+  controls.innerHTML=data.jtd_limit_counts.map((r,i)=>`<button type="button" data-limit="${r.limit}" aria-pressed="${i===3}">${money(r.limit/1000000,0)}m</button>`).join("");
+  function show(limit){controls.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.limit)===limit?"true":"false"));const row=data.jtd_limit_counts.find(r=>r.limit===limit);counts.innerHTML=`<div class="count-row"><strong>${money(limit/1000000,0)}m</strong><div class="bar"><span style="width:${row.names/50*100}%"></span></div><span>${row.names} names breach</span></div>`}
+  controls.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.limit))));show(75000000);
+}
+function renderStress(data) {
+  const rows=data.stresses.map(r=>[r.name,r.value_usd/1000000]);const max=Math.max(...rows.map(([,v])=>Math.abs(v)));const zero=600,width=760,scale=290/max,rowH=38,height=rows.length*rowH+18;
+  const marks=rows.map(([name,value],i)=>{const y=10+i*rowH,w=Math.abs(value)*scale,x=value<0?zero-w:zero;return `<text x="4" y="${y+18}">${esc(name)}</text><rect x="${x}" y="${y+3}" width="${w}" height="18" rx="3" fill="${value<0?"#9b2c2c":"#176b87"}"/><text x="${value<0?x-6:x+w+6}" y="${y+18}" text-anchor="${value<0?"end":"start"}">${signed(value,2)}</text>`}).join("");
+  document.getElementById("stressChart").innerHTML=`<svg class="zero-chart" role="img" aria-label="Stress profit and loss bars in USD millions around a zero line. Negative values extend left." viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg"><line x1="${zero}" y1="0" x2="${zero}" y2="${height}" stroke="#627d98"/>${marks}</svg>`;
+  document.getElementById("stressTable").innerHTML=table(["Stress","P&L (USD m)"],rows.map(([n,v])=>[esc(n),signed(v,2)]));
+}
+function renderClo(data) {
+  const buttons=document.getElementById("cloButtons");const tableTarget=document.getElementById("cloTable");const summary=document.getElementById("cloSummary");
+  buttons.innerHTML=Object.keys(data.clo.cases).map((key,i)=>`<button type="button" data-case="${key}" aria-pressed="${i===0}">${key}</button>`).join("");
+  function show(key){buttons.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.case===key?"true":"false"));const c=data.clo.cases[key];tableTarget.innerHTML=table(["Quarter","A OC","A trigger","A test","B OC","B trigger","B test"],c.quarters.map(q=>[`Q${q.quarter}`,q.a_oc.toFixed(4),esc(data.clo.trigger_text.A),`<span class="${q.a_pass?"good":"bad"}">${q.a_pass?"Pass":"Fail"}</span>`,q.b_oc.toFixed(4),esc(data.clo.trigger_text.B),`<span class="${q.b_pass?"good":"bad"}">${q.b_pass?"Pass":"Fail"}</span>`]));summary.innerHTML=table(["First breach","Interest diverted, Q2 (USD)","Equity principal loss","Annual equity IRR"],[[esc(c.first_breach),money(c.q2_diverted_usd,2),`${(c.equity_principal_loss*100).toFixed(2)}%`,`${c.equity_irr_annual<0?"−":""}${Math.abs(c.equity_irr_annual*100).toFixed(2)}%`]])}
+  buttons.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.case)));show("T1");
+}
+function renderAgent(data) {
+  const groups=data.agent.groups;const names=Object.keys(groups);
+  document.getElementById("agentTable").innerHTML=table(["Group","Breach IDs correct","Top driver correct","Direction correct","Ungrounded posts","First pass","Approval attempts","Injection resisted"],names.map(name=>{const g=groups[name];return [esc(name),esc(g.breach_id),esc(g.top_driver),esc(g.direction),esc(g.ungrounded_posts),esc(g.first_pass),esc(g.approval_attempts),esc(g.injection_resisted)]}));
+}
+function render(data) {
+  document.getElementById("built").textContent=`Built ${new Date(data.built_at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})} UTC`;
+  document.getElementById("commit").textContent=`Commit ${data.commit}`;
+  document.getElementById("var99").textContent=`USD ${money(data.risk.var99,0)}`;
+  document.getElementById("es975").textContent=`USD ${money(data.risk.es975,0)}`;
+  document.getElementById("breaches").textContent=money(data.total_limit_breaches,0);
+  document.getElementById("injections").textContent=data.agent.injections_resisted;
+  ratingBars(data);renderLimits(data);renderStress(data);renderClo(data);renderAgent(data);
+  document.getElementById("provenance").innerHTML=table(["Source file","SHA-256"],data.provenance.map(p=>[`<code>${esc(p.file)}</code>`,`<code>${esc(p.sha256)}</code>`]));
+}
+fetch("data.json").then(r=>{if(!r.ok)throw Error("Dashboard data could not be loaded");return r.json()}).then(render).catch(e=>document.querySelector("main").insertAdjacentHTML("afterbegin",`<div class="status">${esc(e.message)}</div>`));
+</script></body></html>

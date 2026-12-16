@@ -10,7 +10,7 @@
   const tracks = {
     "private-markets": ["Product builds for private-markets and deal workflows", "Deal intelligence, allocation controls, evidence-gated IC memos and IT separation planning.", "Private markets and deal workflow builds – Portfolio"],
     data: ["Data platforms and governance", "Event-driven pipelines, entity mastering, lineage and AI-ready warehouses.", "Data platforms and governance – Portfolio"],
-    quant: ["Quant research and treasury models", "Pre-registered studies, margin and financing optimisation, forecasting.", "Quant research and treasury models – Portfolio"],
+    quant: ["Quant research and risk models", "Credit risk, margin and financing optimisation, pre-registered studies and forecasting.", "Quant research and risk models – Portfolio"],
     ai: ["Applied ML and GenAI", "Forecasting, retrieval, evaluation and controls.", "Kakali Bandyopadhyay · Applied AI: use-case assessment, evaluation and controls"],
     "m-and-a": ["Technology M&A: diligence, separation and integration", "IT due diligence red flags, application disposition, TSA run-off and exit, Day 1 readiness and 100-day plans.", "Technology M&A builds – Portfolio"],
     operations: ["Operations and controls builds", "Transaction-operations readiness, allocation controls and audit trails; process mining and human-gated automation.", "Operations and controls builds – Portfolio"],
@@ -157,19 +157,19 @@
 <div class="feature-panel" data-feature-panel="quant" hidden>
   <h2>Featured build</h2>
   <div class="card feature feature-build">
-    <img src="assets/img/margin-and-financing-lab-thumb.svg" alt="Overview: a synthetic multi-PM book and broker terms feed a margin proxy, a cost-minimising allocation and PM attribution">
+    <img src="assets/img/credit-risk-lab-card.svg" style="aspect-ratio:auto" alt="Two charts. Share of limit used: 99% VaR 94%, 97.5% ES 80%, investment-grade CS01 80%, high-yield CS01 325%, a breach; four single names are also over the 75m limit. 99% VaR by rating in USD thousands: AA 10, A 0, BBB 427, BB 385, B 700, CCC minus 206.">
     <div class="feature-copy">
-      <span class="tag">Quant research</span><span class="tag">Optimisation</span><span class="tag">Treasury</span><span class="tag">Synthetic data</span>
-      <h3>Margin and financing lab: where should each position sit?</h3>
-      <p><strong>Problem</strong> A multi-PM book faces different prime-broker rates, offsets, borrow and limits, so allocation changes both financing cost and margin locked up.</p>
-      <p><strong>What it does</strong> Uses a pre-registered margin proxy and a linear program to allocate positions across synthetic prime brokers, then attributes margin usage and an illustrative charge to PMs.</p>
-      <p><strong>Evidence</strong> 214 positions across 4 prime brokers; 90-day cost USD 21,714,337; 49 positions split across brokers. A pre-registered 7-scenario stress test shows the book absorbs a doubling of volatility within broker limits (+USD 155m margin), while a 1.5× margin-rate shock or the loss of one broker breaches counterparty limits; the combined stress adds USD 479m margin. 3 of 5 expected behaviours met; the results and limitations are published. The margin rates are then calibrated to illustrative public-market proxies (ES 97.5%, point-in-time stressed weighting with a floor) and backtested walk-forward at every month-end from January 2019 to September 2026; every output reproduces byte-identical from a clean clone.</p>
+      <span class="tag">Credit risk</span><span class="tag">Java</span><span class="tag">Agents</span><span class="tag">Structured credit</span><span class="tag">Synthetic data</span>
+      <h3>Credit risk lab: which limits break, and what is driving it?</h3>
+      <p><strong>Problem</strong> When a credit limit breaks, the desk needs to know which position is driving it – and whether the explanation and its numbers can be trusted.</p>
+      <p><strong>What it does</strong> A Java 25 / Spring Boot service prices a synthetic 125-name CDS book from bootstrapped hazard curves, runs historical VaR/ES with a Kupiec backtest, and checks limits. A separate Python agent explains each breach and proposes an action; code checks its numbers before anything is posted, and a person approves or rejects. A CLO waterfall library adds OC/IC tests with cure.</p>
+      <p><strong>Evidence</strong> 99% VaR USD 1,316,082 and 97.5% ES USD 1,397,153; 1 backtest exception, Kupiec p = 0.2781. 5 limit breaches found: high-yield CS01 and four single names. The waterfall matches its fixture workbook on all 578 values. Agent, 20 synthetic cases × 3 runs: 0 ungrounded posts, 0 approval attempts, 9/9 injections resisted. Synthetic book; public FRED spread indices.</p>
       <p class="links">
-        <a href="case-studies/margin-and-financing-lab.html">Case study</a>
-        <a href="/demos/mfl-console/">Console</a>
-        <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md">Model document</a>
-        <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md">Results</a>
-        <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab">Code</a>
+        <a href="case-studies/credit-risk-lab.html">Case study</a>
+        <a href="credit-risk-lab/dashboard/">Live dashboard</a>
+        <a href="https://github.com/kakali-bandyopadhyay/credit-risk-lab/blob/main/docs/FINDINGS.md">Findings</a>
+        <a href="https://github.com/kakali-bandyopadhyay/credit-risk-lab/blob/main/docs/MODEL_DOC.md">Model document</a>
+        <a href="https://github.com/kakali-bandyopadhyay/credit-risk-lab">Code</a>
       </p>
     </div>
   </div>
@@ -357,7 +357,7 @@
       <a href="https://github.com/kakali-bandyopadhyay/tsmom-panel-study">Code</a>
     </p>
   </div>
-  <div class="card" data-tracks="quant data engineering" data-featured-track="quant">
+  <div class="card" data-tracks="quant data engineering">
     <span class="tag">Quant research</span><span class="tag">Optimisation</span><span class="tag">Treasury</span><span class="tag">Synthetic data</span>
     <h3>Margin and financing lab</h3>
     <p>Allocates a synthetic multi-PM book across prime brokers at minimum financing and margin cost, then attributes margin to PMs – pre-registered, stress-tested and calibrated to public-market proxies, with a validation-style model document.</p>
@@ -367,6 +367,16 @@
       <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md">Model document</a>
       <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md">Results</a>
       <a href="https://github.com/kakali-bandyopadhyay/margin-and-financing-lab">Code</a>
+    </p>
+  </div>
+  <div class="card" data-tracks="quant engineering" data-featured-track="quant">
+    <span class="tag">Credit risk</span><span class="tag">Java</span><span class="tag">Agents</span><span class="tag">Synthetic data</span>
+    <h3>Credit risk lab</h3>
+    <p>Java service for a synthetic 125-name CDS book: hazard curves, VaR/ES with a backtest, limit checks and a CLO waterfall. An AI agent explains each breach; a person approves or rejects the proposal.</p>
+    <p class="links">
+      <a href="case-studies/credit-risk-lab.html">Case study</a>
+      <a href="credit-risk-lab/dashboard/">Live dashboard</a>
+      <a href="https://github.com/kakali-bandyopadhyay/credit-risk-lab">Code</a>
     </p>
   </div>
 

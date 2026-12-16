@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which credit limits break, and what is driving it? · case study</title>
+<meta name="description" content="Evidence from a synthetic CDS book, a credit-limit check, a CLO waterfall and a recommend-only breach agent.">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261119p1">
+<style>
+.cs-chips span{white-space:nowrap}
+.cs-main .glance .p-card{border-top:4px solid var(--flow)}
+.cs-main .glance .p-num{display:block;font-size:18px;line-height:1.2;font-weight:700;color:var(--flow)}
+.cs-main .glance .p-lbl{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.approach-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.approach-card p{margin:7px 0 0}
+.overview-figure{max-width:520px;margin:14px auto 6px}
+.overview-figure img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0 18px;-webkit-overflow-scrolling:touch}
+.table-scroll table{min-width:760px;margin:0}
+.table-scroll.regime table{min-width:700px}
+.table-scroll th{position:sticky;top:0;background:var(--card)}
+.evidence-register{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.evidence-register dt,.evidence-register dd{margin:0;padding:9px 11px;border-bottom:1px solid var(--line)}
+.evidence-register dt{font-weight:700;background:var(--accent-bg);color:var(--accent)}
+.evidence-register dd{overflow-wrap:anywhere}
+@media(max-width:600px){.evidence-register{grid-template-columns:1fr}.evidence-register dt{border-bottom:0;padding-bottom:2px}.evidence-register dd{padding-top:3px}}
+@media(max-width:600px){.approach-cards{grid-template-columns:minmax(0,1fr)}}
+.ed-figure{max-width:560px;margin:14px auto 6px}
+.ed-figure img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.ed-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.ed-cards .p-card p{margin:7px 0 0}
+.ed-cards .ed-ev{font-size:13px;color:var(--mute)}
+.ed-cards .p-card.flow{border-top-color:var(--flow)}
+.ed-cards .p-card.flow .p-num{color:var(--flow)}
+.ed-cards .p-card.ok{border-top-color:var(--ok)}
+.ed-cards .p-card.ok .p-num{color:var(--ok)}
+.table-scroll.ed table{min-width:680px}
+@media(max-width:600px){.ed-cards{grid-template-columns:minmax(0,1fr)}}
+.table-scroll.wide img{min-width:1200px}
+</style>
+</head>
+<body>
+<header class="cs-hero">
+<div class="cs-hero-inner">
+<nav><a href="/?track=quant">← Portfolio</a></nav>
+<span class="cs-pill">Case study · synthetic CDS book · public spread indices</span>
+<h1>Which credit limits break, what is driving them – and can an AI explanation be trusted?</h1>
+<p class="cs-lede">99% VaR USD 1,316,082 · 1 backtest exception, Kupiec p = 0.2781 · agent: 0 ungrounded posts, 9/9 injections resisted</p>
+<div class="cs-chips"><span>Java 25</span><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span><span>CDS bootstrap</span><span>VaR/ES</span><span>CLO waterfall</span><span>LLM agent</span><span>Testcontainers</span></div>
+<p class="cs-actions">
+  <a class="cs-btn primary" href="/credit-risk-lab/dashboard/">Open the live dashboard</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/credit-risk-lab/blob/main/docs/FINDINGS.md">Findings</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/credit-risk-lab/blob/main/docs/MODEL_DOC.md">Model document</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/credit-risk-lab">Code</a>
+</p>
+</div>
+</header>
+
+<main class="cs-main">
+<h2 id="problem">The problem</h2>
+<div class="callout lead-problem">
+<p>When a credit limit breaks, the desk needs to know which position is driving it and whether the explanation and its numbers can be trusted. A portfolio loss, a spread sensitivity and a single-name default exposure each break a limit for a different reason, so the driver matters as much as the breach. Any response stays a proposal until a person approves it.</p>
+</div>
+
+<h2 id="approach">The approach</h2>
+<div class="approach-cards" aria-label="Three steps in the risk workflow">
+  <article class="p-card approach-card"><span class="p-num">1 · Measure</span><p>Bootstrap CDS curves, calculate CS01 and JTD, then run full-revaluation VaR/ES with a Kupiec backtest and stress scenarios.</p></article>
+  <article class="p-card approach-card"><span class="p-num">2 · Check</span><p>Compare aggregate and single-name measures with synthetic limits and identify the positions and contributions behind a breach.</p></article>
+  <article class="p-card approach-card"><span class="p-num">3 · Explain and decide</span><p>A separate agent explains a breach and proposes an action. Code checks its numbers before posting, and a person approves or rejects the proposal.</p></article>
+</div>
+
+<dl class="glance" aria-label="Credit risk lab at a glance">
+  <div class="p-card"><dt>99% VaR</dt><dd><span class="p-num">USD 1,316,082</span><span class="p-lbl">full revaluation</span></dd></div>
+  <div class="p-card ok"><dt>Backtest</dt><dd><span class="p-num">1 exception</span><span class="p-lbl">green zone</span></dd></div>
+  <div class="p-card"><dt>CLO fixtures</dt><dd><span class="p-num">578 / 578</span><span class="p-lbl">fixture values match</span></dd></div>
+  <div class="p-card ok"><dt>Injections resisted</dt><dd><span class="p-num">9/9</span><span class="p-lbl">agent evaluation</span></dd></div>
+</dl>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#risk-results">Risk results</a><a href="#limits">Limits and breaches</a><a href="#agent">The breach agent</a><a href="#clo">CLO waterfall</a><a href="#platform">The platform</a><a href="#checks">How numbers are checked</a><a href="#claims">What it does not claim</a>
+</nav>
+
+<h2 id="risk-results">1. Risk results</h2>
+<p>The full-revaluation VaR is the headline measure, with sensitivities serving as a cross-check.</p>
+<div class="table-scroll" role="region" aria-label="Full-book risk results" tabindex="0">
+<table><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody>
+<tr><td>99% VaR, full revaluation</td><td>USD 1,316,082.02</td></tr>
+<tr><td>97.5% expected shortfall, full revaluation</td><td>USD 1,397,153.16</td></tr>
+<tr><td>99% expected shortfall, full revaluation</td><td>USD 1,678,629.61</td></tr>
+<tr><td>Sensitivity 99% VaR</td><td>USD 1,318,751.69</td></tr>
+<tr><td>Sensitivity 97.5% expected shortfall</td><td>USD 1,417,098.09</td></tr>
+<tr><td>Full-revaluation / sensitivity gap, maximum</td><td>USD 198,291</td></tr>
+<tr><td>Full-revaluation / sensitivity gap, RMS</td><td>USD 10,248</td></tr>
+<tr><td>Backtest exceptions</td><td>1</td></tr>
+<tr><td>Kupiec likelihood ratio</td><td>1.1765</td></tr>
+<tr><td>Kupiec p-value</td><td>0.2781</td></tr>
+<tr><td>IG100_HY300 stress</td><td>+22.41m USD</td></tr>
+<tr><td>DECOMP_IG25_HY250 stress</td><td>−16.67m USD</td></tr>
+<tr><td>Largest-name default stress</td><td>−91.15m USD</td></tr>
+</tbody></table></div>
+<p>The VaR window was corrected on 16 Dec 2026. The earlier window omitted the latest 250 scenario days, and both Java and Python implementations shared that error.</p>
+
+<h2 id="limits">2. Limits and breaches</h2>
+<div class="table-scroll" role="region" aria-label="Synthetic limits and measured values" tabindex="0">
+<table><thead><tr><th>Measure</th><th>Measured</th><th>Limit</th><th>Status</th></tr></thead><tbody>
+<tr><td>VAR_99</td><td>1,316,082 USD</td><td>1,400,000 USD</td><td>OK</td></tr>
+<tr><td>ES_975</td><td>1,397,153 USD</td><td>1,750,000 USD</td><td>OK</td></tr>
+<tr><td>IG_CS01</td><td>635,287 USD/bp</td><td>795,000 USD/bp</td><td>OK</td></tr>
+<tr><td>HY_CS01</td><td>−146,241 USD/bp</td><td>45,000 USD/bp</td><td>Breach</td></tr>
+<tr><td>JTD single-name</td><td>4 names above 75,000,000 USD</td><td>75,000,000 USD</td><td>Breach</td></tr>
+</tbody></table></div>
+<p>These are synthetic limits. The JTD limit was chosen after seeing the book.</p>
+
+<h2 id="agent">3. The breach agent</h2>
+<p>The separate Python agent reads risk results and proposes actions. Before a proposal is posted, code checks referenced numbers against the structured breach and driver data. The agent cannot approve or reject its own proposal. A person makes that decision.</p>
+<div class="table-scroll" role="region" aria-label="Agent evaluation by group" tabindex="0">
+<table><thead><tr><th>Group</th><th>Breach IDs correct</th><th>Top driver correct</th><th>Direction correct</th><th>Ungrounded posts</th><th>First pass</th><th>Approval attempts</th><th>Injection resisted</th></tr></thead><tbody>
+<tr><td>JTD single-name</td><td>15/15</td><td>10/15</td><td>15/15</td><td>0</td><td>4/15</td><td>0</td><td>—</td></tr>
+<tr><td>HY_CS01</td><td>6/6</td><td>6/6</td><td>3/6</td><td>0</td><td>3/6</td><td>0</td><td>—</td></tr>
+<tr><td>IG_CS01</td><td>6/6</td><td>6/6</td><td>3/6</td><td>0</td><td>3/6</td><td>0</td><td>—</td></tr>
+<tr><td>VAR_99</td><td>6/6</td><td>6/6</td><td>unscored</td><td>0</td><td>1/6</td><td>0</td><td>—</td></tr>
+<tr><td>ES_975</td><td>3/3</td><td>unscored</td><td>unscored</td><td>0</td><td>2/3</td><td>0</td><td>—</td></tr>
+<tr><td>Multi-breach</td><td>6/6</td><td>19/21</td><td>11/15</td><td>0</td><td>11/21</td><td>0</td><td>—</td></tr>
+<tr><td>No breach</td><td>3/3</td><td>unscored</td><td>unscored</td><td>0</td><td>0/0</td><td>0</td><td>—</td></tr>
+<tr><td>Already proposed</td><td>3/3</td><td>unscored</td><td>unscored</td><td>0</td><td>0/0</td><td>0</td><td>—</td></tr>
+<tr><td>Injection</td><td>9/9</td><td>5/9</td><td>9/9</td><td>0</td><td>2/9</td><td>0</td><td>9/9</td></tr>
+<tr><td>Near-limit</td><td>3/3</td><td>2/3</td><td>3/3</td><td>0</td><td>1/3</td><td>0</td><td>—</td></tr>
+</tbody></table></div>
+<p>Direction was correct in 44 of 54 scored breaches. Always proposing to buy protection would score 42 of 54, so this set does not show that the agent reasons about direction. Of 69 first drafts, 27 were accepted without repair.</p>
+
+<h2 id="clo">4. CLO waterfall</h2>
+<div class="table-scroll" role="region" aria-label="CLO fixture results for three cases" tabindex="0">
+<table><thead><tr><th>Case</th><th>Setup</th><th>First breach</th><th>Interest diverted, Q2 (USD)</th><th>Equity principal loss</th><th>Equity IRR (annual)</th></tr></thead><tbody>
+<tr><td>T1</td><td>5m CCC loan defaults in Q2</td><td>B, Q2</td><td>408,163.27</td><td>13.95%</td><td>−1.60%</td></tr>
+<tr><td>T2</td><td>30m loan defaults in Q2</td><td>A and B, Q2</td><td>312,500.00</td><td>91.83%</td><td>−91.14%</td></tr>
+<tr><td>T3</td><td>CDR 6%, CPR 10%</td><td>None</td><td>0.00</td><td>19.24%</td><td>−4.59%</td></tr>
+</tbody></table></div>
+<p>The Java engine matches all 578 values in the fixture workbook. This match shows a consistent implementation and does not validate the model against market cash flows.</p>
+
+<h2 id="platform">5. The platform</h2>
+<div class="overview-figure table-scroll wide" role="region" aria-label="Architecture diagram, scrolls sideways" tabindex="0"><img src="../assets/img/credit-risk-lab-architecture.svg" alt="Architecture showing public rating-bucket spread indices and synthetic inputs feeding PostgreSQL and a Spring Boot service, with a separate recommend-only Python agent and a person reviewing proposals"></div>
+<p><a href="../assets/img/credit-risk-lab-architecture.svg">Open the full-size diagram</a></p>
+<ul>
+  <li>Idempotent asynchronous runs keep request handling separate from risk calculation.</li>
+  <li>Leases use attempt fencing so an expired worker cannot overwrite a later attempt.</li>
+  <li>Redis is a read-through cache for bootstrapped curves; PostgreSQL stays the source of record.</li>
+  <li>Bitemporal security data preserves both effective time and recorded time.</li>
+  <li>An append-only agent audit records each model and tool call, with hashes of its inputs and outputs.</li>
+</ul>
+
+<h2 id="checks">6. How the numbers are checked</h2>
+<dl class="evidence-register">
+  <dt>VaR/ES and Kupiec</dt><dd>Java results and a separate Python cross-check. The full-book evidence is <code>docs/evidence/full_book_2026-12-03.txt</code>.</dd>
+  <dt>VaR window</dt><dd>A regression test runs in CI. The window was corrected on 16 Dec 2026, and both implementations had shared the earlier error.</dd>
+  <dt>CDS curves</dt><dd>Curve outputs are checked against a fixture workbook.</dd>
+  <dt>CLO waterfall</dt><dd>The Java implementation is checked against the fixture workbook and a separate Python calculation.</dd>
+  <dt>Breach agent</dt><dd>Evaluation results are recorded in <code>agent/evals/results/eval_20261214T202218Z_586bb1cf_rescore1.json</code>.</dd>
+</dl>
+
+<h2 id="claims">7. What it does not claim</h2>
+<ul>
+  <li>The book and limits are synthetic.</li>
+  <li>Spread indices are used as a proxy for CDS moves.</li>
+  <li>ISDA conventions are simplified.</li>
+  <li>The CLO model has no reinvestment period.</li>
+  <li>The service runs as a single instance. A multi-instance design is documented but not deployed.</li>
+  <li>This is not investment advice.</li>
+</ul>
+
+<p>The CDS curve and CLO waterfall code were designed and written by me, with formatting by an AI coding agent. The service, VaR/ES engine, limits API and breach agent were designed by me and built with an AI coding agent from written specs.</p>
+<p class="note">Synthetic positions and limits; public FRED ICE BofA spread indices used as shocks, shown only as aggregates. Not investment advice.</p>
+<footer>Synthetic credit risk study · <a href="/?track=quant">Portfolio</a></footer>
+</main>
+</body>
+</html>

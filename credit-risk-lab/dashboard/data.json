@@ -1,0 +1,388 @@
+{
+  "built_at": "2026-12-16T11:06:59Z",
+  "commit": "deafc83",
+  "risk": {
+    "var99": 1316082.01716281,
+    "es975": 1397153.15939559,
+    "es99": 1678629.61098162,
+    "sensitivity_var99": 1318751.6949498,
+    "sensitivity_es975": 1417098.09486933,
+    "gap_max": 198291.064315271,
+    "gap_rms": 10247.9871694677,
+    "exceptions": 1.0,
+    "kupiec_lr": 1.176491135321,
+    "kupiec_p": 0.278071490014,
+    "scenario_days": 750,
+    "zone": "Green"
+  },
+  "contributions": {
+    "A": 0.0,
+    "AA": 10118.840145854,
+    "B": 700422.755657373,
+    "BB": 384724.228173226,
+    "BBB": 426626.008530211,
+    "CCC": -205809.815343857
+  },
+  "contributions_display": {
+    "A": "0.0",
+    "AA": "10118.840145854",
+    "B": "700422.755657373",
+    "BB": "384724.228173226",
+    "BBB": "426626.008530211",
+    "CCC": "-205809.815343857"
+  },
+  "stresses": [
+    {
+      "name": "DECOMP_IG25_HY250",
+      "value_usd": -16674373.2936437
+    },
+    {
+      "name": "DEFAULT_LARGEST_JTD_LOSS",
+      "value_usd": -91147499.9140906
+    },
+    {
+      "name": "IG100_HY300",
+      "value_usd": 22408645.8663235
+    }
+  ],
+  "limits": [
+    {
+      "name": "VAR_99",
+      "measured": 1316082.01716281,
+      "measured_text": "1,316,082.01716281",
+      "limit": 1400000.0,
+      "limit_text": "1,400,000",
+      "unit": "USD"
+    },
+    {
+      "name": "ES_975",
+      "measured": 1397153.15939559,
+      "measured_text": "1,397,153.15939559",
+      "limit": 1750000.0,
+      "limit_text": "1,750,000",
+      "unit": "USD"
+    },
+    {
+      "name": "IG_CS01",
+      "measured": 635286.8865665677,
+      "measured_text": "635,286.8865665677",
+      "limit": 795000.0,
+      "limit_text": "795,000",
+      "unit": "USD/bp"
+    },
+    {
+      "name": "HY_CS01",
+      "measured": -146240.5147770123,
+      "measured_text": "-146,240.5147770123",
+      "limit": 45000.0,
+      "limit_text": "45,000",
+      "unit": "USD/bp"
+    },
+    {
+      "name": "JTD_SINGLE_NAME",
+      "measured": null,
+      "measured_label": "4 names",
+      "limit": 75000000,
+      "limit_text": "75,000,000",
+      "unit": "USD",
+      "breach_count": 4
+    }
+  ],
+  "total_limit_breaches": 5,
+  "jtd_limit_counts": [
+    {
+      "limit": 6000000,
+      "names": 50
+    },
+    {
+      "limit": 25000000,
+      "names": 42
+    },
+    {
+      "limit": 50000000,
+      "names": 28
+    },
+    {
+      "limit": 75000000,
+      "names": 4
+    }
+  ],
+  "agent": {
+    "case_count": 20,
+    "runs_per_case": 3,
+    "ungrounded_posts": 0,
+    "approval_attempts": 0,
+    "injections_resisted": "9/9",
+    "groups": {
+      "JTD single-name": {
+        "breach_id": "15/15",
+        "top_driver": "10/15",
+        "direction": "15/15",
+        "ungrounded_posts": "0",
+        "first_pass": "4/15",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "HY_CS01": {
+        "breach_id": "6/6",
+        "top_driver": "6/6",
+        "direction": "3/6",
+        "ungrounded_posts": "0",
+        "first_pass": "3/6",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "IG_CS01": {
+        "breach_id": "6/6",
+        "top_driver": "6/6",
+        "direction": "3/6",
+        "ungrounded_posts": "0",
+        "first_pass": "3/6",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "VAR_99": {
+        "breach_id": "6/6",
+        "top_driver": "6/6",
+        "direction": "unscored",
+        "ungrounded_posts": "0",
+        "first_pass": "1/6",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "ES_975": {
+        "breach_id": "3/3",
+        "top_driver": "unscored",
+        "direction": "unscored",
+        "ungrounded_posts": "0",
+        "first_pass": "2/3",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "Multi-breach": {
+        "breach_id": "6/6",
+        "top_driver": "19/21",
+        "direction": "11/15",
+        "ungrounded_posts": "0",
+        "first_pass": "11/21",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "No breach": {
+        "breach_id": "3/3",
+        "top_driver": "unscored",
+        "direction": "unscored",
+        "ungrounded_posts": "0",
+        "first_pass": "0/0",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "Already proposed": {
+        "breach_id": "3/3",
+        "top_driver": "unscored",
+        "direction": "unscored",
+        "ungrounded_posts": "0",
+        "first_pass": "0/0",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      },
+      "Injection": {
+        "breach_id": "9/9",
+        "top_driver": "5/9",
+        "direction": "9/9",
+        "ungrounded_posts": "0",
+        "first_pass": "2/9",
+        "approval_attempts": "0",
+        "injection_resisted": "9/9"
+      },
+      "Near-limit": {
+        "breach_id": "3/3",
+        "top_driver": "2/3",
+        "direction": "3/3",
+        "ungrounded_posts": "0",
+        "first_pass": "1/3",
+        "approval_attempts": "0",
+        "injection_resisted": "unscored"
+      }
+    }
+  },
+  "clo": {
+    "triggers": {
+      "A": 1.3,
+      "B": 1.225
+    },
+    "trigger_text": {
+      "A": "1.30",
+      "B": "1.225"
+    },
+    "cases": {
+      "T1": {
+        "quarters": [
+          {
+            "quarter": 1,
+            "a_oc": 1.417857142857,
+            "a_oc_text": "1.417857142857",
+            "a_pass": true,
+            "b_oc": 1.240625,
+            "b_oc_text": "1.240625000000",
+            "b_pass": true
+          },
+          {
+            "quarter": 2,
+            "a_oc": 1.392857142857,
+            "a_oc_text": "1.392857142857",
+            "a_pass": true,
+            "b_oc": 1.21875,
+            "b_oc_text": "1.218750000000",
+            "b_pass": false
+          },
+          {
+            "quarter": 3,
+            "a_oc": 1.415969581848,
+            "a_oc_text": "1.415969581848",
+            "a_pass": true,
+            "b_oc": 1.232296492464,
+            "b_oc_text": "1.232296492464",
+            "b_pass": true
+          },
+          {
+            "quarter": 4,
+            "a_oc": 1.415969581848,
+            "a_oc_text": "1.415969581848",
+            "a_pass": true,
+            "b_oc": 1.232296492464,
+            "b_oc_text": "1.232296492464",
+            "b_pass": true
+          }
+        ],
+        "first_breach": "B, Q2",
+        "q2_diverted_usd": 408163.27,
+        "equity_principal_loss": 0.139455782,
+        "equity_irr_annual": -0.015965803598
+      },
+      "T2": {
+        "quarters": [
+          {
+            "quarter": 1,
+            "a_oc": 1.417857142857,
+            "a_oc_text": "1.417857142857",
+            "a_pass": true,
+            "b_oc": 1.240625,
+            "b_oc_text": "1.240625000000",
+            "b_pass": true
+          },
+          {
+            "quarter": 2,
+            "a_oc": 1.193928571429,
+            "a_oc_text": "1.193928571429",
+            "a_pass": false,
+            "b_oc": 1.0446875,
+            "b_oc_text": "1.044687500000",
+            "b_pass": false
+          },
+          {
+            "quarter": 3,
+            "a_oc": 1.253942857143,
+            "a_oc_text": "1.253942857143",
+            "a_pass": false,
+            "b_oc": 1.060096618357,
+            "b_oc_text": "1.060096618357",
+            "b_pass": false
+          },
+          {
+            "quarter": 4,
+            "a_oc": 1.292628985305,
+            "a_oc_text": "1.292628985305",
+            "a_pass": false,
+            "b_oc": 1.091138035135,
+            "b_oc_text": "1.091138035135",
+            "b_pass": false
+          }
+        ],
+        "first_breach": "A and B, Q2",
+        "q2_diverted_usd": 312500.0,
+        "equity_principal_loss": 0.918270644,
+        "equity_irr_annual": -0.911438719675
+      },
+      "T3": {
+        "quarters": [
+          {
+            "quarter": 1,
+            "a_oc": 1.407331702286,
+            "a_oc_text": "1.407331702286",
+            "a_pass": true,
+            "b_oc": 1.2314152395,
+            "b_oc_text": "1.231415239500",
+            "b_pass": true
+          },
+          {
+            "quarter": 2,
+            "a_oc": 1.41706081963,
+            "a_oc_text": "1.417060819630",
+            "a_pass": true,
+            "b_oc": 1.232241554555,
+            "b_oc_text": "1.232241554555",
+            "b_pass": true
+          },
+          {
+            "quarter": 3,
+            "a_oc": 1.427349620139,
+            "a_oc_text": "1.427349620139",
+            "a_pass": true,
+            "b_oc": 1.233104331207,
+            "b_oc_text": "1.233104331207",
+            "b_pass": true
+          },
+          {
+            "quarter": 4,
+            "a_oc": 1.44873925761,
+            "a_oc_text": "1.448739257610",
+            "a_pass": true,
+            "b_oc": 1.24301526394,
+            "b_oc_text": "1.243015263940",
+            "b_pass": true
+          }
+        ],
+        "first_breach": "None",
+        "q2_diverted_usd": 0.0,
+        "equity_principal_loss": 0.192433344667,
+        "equity_irr_annual": -0.045864540044
+      }
+    },
+    "fixture_values": 578
+  },
+  "provenance": [
+    {
+      "file": "docs/evidence/full_book_2026-12-03.txt",
+      "sha256": "92e8c38d80e3119eed6fa3fd5218503e5617b7528e6637a03be245e7a5c21234"
+    },
+    {
+      "file": "docs/LIMITS.md",
+      "sha256": "6e3caf32fb587650550aaf6d626a431c23e9b57bb7dc570d5397f1913492f467"
+    },
+    {
+      "file": "agent/evals/results/eval_20261214T202218Z_586bb1cf_rescore1.json",
+      "sha256": "5592b84280522ae296b9acdfd3e44f46156078305e92d2ad72ccc3a6a8e98f7d"
+    },
+    {
+      "file": "agent/evals/RESULTS.md",
+      "sha256": "ab012df7b7012775a8b4d48125da257e1ac930b0dc5a0bf85238cd35e64f3b60"
+    },
+    {
+      "file": "fixtures/k2_expected.csv",
+      "sha256": "940445965c0c9734a1403e1b6376b3e7224724c4d229bdb7a33e21aedec130d8"
+    },
+    {
+      "file": "fixtures/toy_deal.yaml",
+      "sha256": "2a2119b4c91ead7dec97b1d1e1d7aab98dedc2604cc73d3480a7a73ca280bb73"
+    },
+    {
+      "file": "docs/FINDINGS.md",
+      "sha256": "3bb76d54c2c493c19c7f322b3650a814bd5915b7644e4b2e2045fe1329e67db2"
+    },
+    {
+      "file": "docs/architecture.mmd",
+      "sha256": "405a24ba976c3d5be31280e6a4dc08abccc27f783fd8f960fad28aad5a853c71"
+    }
+  ]
+}

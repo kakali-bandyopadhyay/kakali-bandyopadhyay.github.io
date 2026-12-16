@@ -77,7 +77,7 @@ class PortfolioContentChecks(unittest.TestCase):
     def test_default_and_track_hero_copy(self):
         self.assertIn(f'<p class="sub" id="hero-sub">{ALL_SUB}</p>', HTML)
         self.assertIn('data: ["Data platforms and governance", "Event-driven pipelines, entity mastering, lineage and AI-ready warehouses.", "Data platforms and governance – Portfolio"],', HTML)
-        self.assertIn('quant: ["Quant research and treasury models", "Pre-registered studies, margin and financing optimisation, forecasting.", "Quant research and treasury models – Portfolio"],', HTML)
+        self.assertIn('quant: ["Quant research and risk models", "Credit risk, margin and financing optimisation, pre-registered studies and forecasting.", "Quant research and risk models – Portfolio"],', HTML)
         self.assertIn(f'ai: ["{AI_SUB}", "Forecasting, retrieval, evaluation and controls.", "{AI_PAGE_TITLE}"],', HTML)
         self.assertNotIn('if (track === "ai") {', HTML)
         self.assertIn('strong.textContent = copy[0] + ". ";', HTML)
@@ -385,12 +385,14 @@ class MarginFinancingLabChecks(unittest.TestCase):
     def test_firm_term_scan_reuses_local_ignored_terms(self):
         terms = [t.strip() for t in (ROOT / "checks" / "scan-terms.local.txt").read_text(encoding="utf-8").splitlines() if t.strip()]
         private_credit = (ROOT / "case-studies" / "private-credit-allocation-engine.html").read_text(encoding="utf-8")
-        for document in (self.case, HTML, private_credit):
+        credit_case = (ROOT / "case-studies" / "credit-risk-lab.html").read_text(encoding="utf-8")
+        credit_dashboard = (ROOT / "credit-risk-lab" / "dashboard" / "index.html").read_text(encoding="utf-8")
+        for document in (self.case, HTML, private_credit, credit_case, credit_dashboard):
             for term in terms:
                 self.assertNotIn(term, document)
 
     def test_quant_card_and_feature_panel(self):
-        grid_prefix = '<div class="card" data-tracks="quant data engineering" data-featured-track="quant">'
+        grid_prefix = '<div class="card" data-tracks="quant data engineering">'
         panel_prefix = '<div class="feature-panel" data-feature-panel="quant" hidden>'
         self.assertEqual(HTML.count(grid_prefix), 1)
         self.assertEqual(HTML.count(panel_prefix), 1)
@@ -406,26 +408,26 @@ class MarginFinancingLabChecks(unittest.TestCase):
             "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
         ])
         panel = re.search(re.escape(panel_prefix) + r'(.*?)</div>\s*</div>\s*</div>', HTML, re.S).group(1)
-        evidence = re.search(r'<p><strong>Evidence</strong>(.*?)</p>', panel, re.S).group(1)
-        self.assertTrue(evidence.endswith(" The margin rates are then calibrated to illustrative public-market proxies (ES 97.5%, point-in-time stressed weighting with a floor) and backtested walk-forward at every month-end from January 2019 to September 2026; every output reproduces byte-identical from a clean clone."))
-        self.assertIn('src="assets/img/margin-and-financing-lab-thumb.svg"', panel)
-        self.assertTrue((ROOT / "assets" / "img" / "margin-and-financing-lab-thumb.svg").is_file())
+        self.assertIn('<h3>Credit risk lab: which limits break, and what is driving it?</h3>', panel)
+        self.assertIn('src="assets/img/credit-risk-lab-card.svg"', panel)
+        self.assertTrue((ROOT / "assets" / "img" / "credit-risk-lab-card.svg").is_file())
 
     def test_firm_term_scan_reuses_local_ignored_terms(self):
         terms = [t.strip() for t in (ROOT / "checks" / "scan-terms.local.txt").read_text(encoding="utf-8").splitlines() if t.strip()]
         private_credit = (ROOT / "case-studies" / "private-credit-allocation-engine.html").read_text(encoding="utf-8")
-        for document in (self.case, HTML, private_credit):
+        credit_case = (ROOT / "case-studies" / "credit-risk-lab.html").read_text(encoding="utf-8")
+        credit_dashboard = (ROOT / "credit-risk-lab" / "dashboard" / "index.html").read_text(encoding="utf-8")
+        for document in (self.case, HTML, private_credit, credit_case, credit_dashboard):
             for term in terms:
                 self.assertNotIn(term, document)
 
     def test_quant_card_and_feature_panel(self):
-        self.assertEqual(HTML.count('<div class="card" data-tracks="quant data engineering" data-featured-track="quant">'), 1)
+        self.assertEqual(HTML.count('<div class="card" data-tracks="quant data engineering">'), 1)
         self.assertEqual(HTML.count('<div class="feature-panel" data-feature-panel="quant" hidden>'), 1)
-        card = re.search(r'<div class="card" data-tracks="quant data engineering" data-featured-track="quant">(.*?)</div>', HTML, re.S).group(1)
+        card = re.search(r'<div class="card" data-tracks="quant data engineering">(.*?)</div>', HTML, re.S).group(1)
         expected_tags = ["Quant research", "Optimisation", "Treasury", "Synthetic data"]
         self.assertEqual(re.findall(r'<span class="tag">(.*?)</span>', card), expected_tags)
-        self.assertIn('src="assets/img/margin-and-financing-lab-thumb.svg"', HTML)
-        self.assertTrue((ROOT / "assets" / "img" / "margin-and-financing-lab-thumb.svg").is_file())
+        self.assertIn('<p>Allocates a synthetic multi-PM book across prime brokers at minimum financing and margin cost, then attributes margin to PMs – pre-registered, stress-tested and calibrated to public-market proxies, with a validation-style model document.</p>', card)
         self.assertEqual(PAGE.cards[[c["title"] for c in PAGE.cards].index("Margin and financing lab")]["links"], [
             "/case-studies/margin-and-financing-lab.html",
             "/demos/mfl-console/",
@@ -435,7 +437,7 @@ class MarginFinancingLabChecks(unittest.TestCase):
         ])
 
     def test_quant_track_filter_and_short_link(self):
-        self.assertIn('quant: ["Quant research and treasury models", "Pre-registered studies, margin and financing optimisation, forecasting.", "Quant research and treasury models – Portfolio"],', HTML)
+        self.assertIn('quant: ["Quant research and risk models", "Credit risk, margin and financing optimisation, pre-registered studies and forecasting.", "Quant research and risk models – Portfolio"],', HTML)
         self.assertEqual(HTML.count('data-track-filter="quant" aria-pressed="false">Quant</button>'), 1)
         self.assertIn('data-track-filter="data" aria-pressed="false">Data</button>\n  <button type="button" class="filter-chip" data-track-filter="quant" aria-pressed="false">Quant</button>', HTML)
         short = (ROOT / "quant" / "index.html").read_text(encoding="utf-8")
@@ -749,21 +751,17 @@ class MflConsoleDemoChecks(unittest.TestCase):
                 self.assertNotIn(term, text, f"{term} in {path.relative_to(self.demo)}")
 
     def test_link_orders_hero_button_and_demo_route(self):
-        expected_panel_links = [
-            "case-studies/margin-and-financing-lab.html",
-            "/demos/mfl-console/",
-            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
-            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
-            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
-        ]
-        self.assertEqual(PAGE.panels["quant"]["links"], expected_panel_links)
-        expected_grid_links = expected_panel_links.copy()
-        expected_grid_links[0] = "/case-studies/margin-and-financing-lab.html"
         grid_card = next(
             card for card in PAGE.cards
             if card["tracks"] == ["quant", "data", "engineering"] and card["title"] == "Margin and financing lab"
         )
-        self.assertEqual(grid_card["links"], expected_grid_links)
+        self.assertEqual(grid_card["links"], [
+            "/case-studies/margin-and-financing-lab.html",
+            "/demos/mfl-console/",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/docs/MODEL_DOC.md",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab/blob/main/RESULTS.md",
+            "https://github.com/kakali-bandyopadhyay/margin-and-financing-lab",
+        ])
 
         actions = re.search(r'<p class="cs-actions">(.*?)</p>', self.case, re.S).group(1)
         buttons = re.findall(r'<a\b([^>]*)>(.*?)</a>', actions, re.S)

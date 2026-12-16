@@ -25,7 +25,7 @@ def cards():
 
 
 class EngineeringTrackCheck(unittest.TestCase):
-    def test_engineering_query_shows_three_cards_with_txb_featured(self):
+    def test_engineering_query_shows_four_cards_with_txb_featured(self):
         query_track = parse_qs(urlsplit("/?track=engineering").query).get("track", [None])[0]
         self.assertIn('data-track-filter="engineering"', HTML)
         self.assertIn('const queryTrack = url.searchParams.get("track");', HTML)
@@ -33,7 +33,7 @@ class EngineeringTrackCheck(unittest.TestCase):
         self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
 
         matching = [card for card in cards() if query_track in card["tracks"]]
-        self.assertEqual(len(matching), 3)
+        self.assertEqual(len(matching), 4)
         txb = next(card for card in matching if card["title"] == "Transaction readiness workbench")
         self.assertEqual(txb["featured_track"], "engineering")
         self.assertEqual(
@@ -41,6 +41,7 @@ class EngineeringTrackCheck(unittest.TestCase):
             {
                 "Volatility forecasting lab: pre-registered study and data/AI platform",
                 "Margin and financing lab",
+                "Credit risk lab",
             },
         )
         panel = re.search(
