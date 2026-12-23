@@ -51,7 +51,7 @@ def render(shares: list[dict], tests: list[tuple[str, int, int, int]]) -> str:
     y = 230
     for label, with_skill, without, total in tests:
         parts.append(text(10, y + 11, label, 12.5))
-        for name, value, colour, weight in (("with skill", with_skill, BLUE, 700), ("without", without, GREY, 400)):
+        for name, value, colour, weight in (("diagnostic", with_skill, BLUE, 700), ("AI alone", without, GREY, 400)):
             parts.append(f'<rect x="122" y="{y}" width="{140 * value / total:.1f}" height="14" rx="3" fill="{colour}"/>')
             parts.append(text(270, y + 11, f"{value} of {total} {name}", 12, INK, weight))
             y += 18

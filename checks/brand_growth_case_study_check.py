@@ -65,7 +65,7 @@ class BrandGrowthCaseStudyCheck(unittest.TestCase):
             ("10.0 9.0", "10.0 with it and 9.0 without", FINDINGS),
             ("weeks 47-52", "weeks 47-52", FINDINGS),
             ("four of the 11 guardrails", "Four of the 11 guardrails were safe without the skill", README),
-            ("about $25", "Both rounds cost about $25 in API credit, judge included", FINDINGS),
+            ("16.6% to 14.3%", "from 16.6% [M0143] to 14.3% [M0159]", MEMO),
             ("16 families", "16 of 16 metric families, in each of 3 categories", FINDINGS),
             ("12 planted faults", "12 planted faults, 11 were caught by the check meant for them. The other still failed the memo", GUIDE),
             ("10,000 resamples", "10,000 resamples of whole households", GUIDE),

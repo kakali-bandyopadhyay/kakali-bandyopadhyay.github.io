@@ -53,9 +53,8 @@ class BrandGrowthCardCheck(unittest.TestCase):
     def test_numbers_are_in_the_source_files(self):
         body = cards()["Brand growth diagnostic"][1]
         self.assertIn("18 of 18 test runs, against 10 of 18", body)
-        self.assertIn("33 of 33, against 13 of 33", body)
+        self.assertIn("from 7.8% to 6.5%", body)
         for shown, found, where in (("18 of 18 runs, against 10 of 18", "| 18 of 18 | 10 of 18 |", FINDINGS),
-                                    ("33 of 33, against 13 of 33", "| 33 of 33 | 13 of 33 |", FINDINGS),
                                     ("584 fell from 7.8% to 6.5%", "| Cold cereal | 584 | 7.8% to 6.5% |", FINDINGS),
                                     ("half of that household gap would be worth 5.9%", "| 50% | 5.9% |", README)):
             self.assertIn(shown, self.panel)

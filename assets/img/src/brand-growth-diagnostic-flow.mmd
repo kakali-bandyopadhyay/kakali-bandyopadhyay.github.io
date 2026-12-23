@@ -1,6 +1,6 @@
 flowchart TD
     A["Brief and four small tables"] --> B["Scripts<br/>calculate the metrics, pick the driver by rule, size the opportunity"]
-    B --> C["Claude<br/>explains the driver and writes the memo"]
+    B --> C["AI model<br/>explains the driver and writes the memo"]
     C --> D["Checker script<br/>traces every number and checks the wording"]
     D -->|Fails| C
     D -->|Passes| E["Memo and Excel workbook"]

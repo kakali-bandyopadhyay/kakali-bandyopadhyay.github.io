@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why is this brand losing share? · case study</title>
-<meta name="description" content="A Claude skill that explains why a brand is losing share, with every number traced and test results with and without the skill.">
+<meta name="description" content="Why a brand is losing share and what winning it back could be worth: share decomposition, opportunity sizing and testing on a public household panel.">
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css?v=20261119p1">
@@ -37,9 +37,9 @@
 <div class="cs-hero-inner">
 <nav><a href="/?track=strategy">← Portfolio</a></nav>
 <span class="cs-pill">Case study · public household panel · worked example</span>
-<h1>Why is this brand losing share – and can you trust an AI’s answer?</h1>
-<p class="cs-lede">Right driver named in 18 of 18 test runs, against 10 of 18 without the skill · guardrails kept in 33 of 33, against 13 of 33</p>
-<div class="cs-chips"><span>Claude skill</span><span>Python</span><span>Evals</span><span>Guardrails</span><span>Household panel</span><span>Brand growth</span><span>Excel</span></div>
+<h1>Why is this brand losing share – and what could winning it back be worth?</h1>
+<p class="cs-lede">Share fell from 7.8% to 6.5% of panel spend, led by fewer households buying · closing half the household gap is worth 5.9% of panel sales (illustrative) · right driver named in 18 of 18 test runs</p>
+<div class="cs-chips"><span>Brand strategy</span><span>Share decomposition</span><span>Opportunity sizing</span><span>Household panel</span><span>Python</span><span>Excel</span></div>
 <p class="cs-actions">
   <a class="cs-btn primary" href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/sample/cold_cereal_584/memo.md">Read the sample memo</a>
   <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/FINDINGS.md">Findings</a>
@@ -52,25 +52,25 @@
 <main class="cs-main">
 <h2 id="problem">The problem</h2>
 <div class="callout lead-problem">
-<p>When a brand loses share, the team needs to know why before it spends money on a fix. An AI model can write a convincing answer in minutes. It can also name a cause for what is only noise, or accept a price rise that the data does not show. A reader cannot tell from the memo alone.</p>
+<p>When a brand loses share, the team needs to know whether the change is real, what is behind it and what winning it back could be worth, before it spends money on a fix. The obvious explanation can be wrong: a small fall can be noise, and a higher average price can be a change in product or pack mix.</p>
 </div>
 
 <h2 id="approach">The approach</h2>
 <div class="approach-cards" aria-label="Three steps in the diagnostic">
   <article class="p-card approach-card"><span class="p-num">1 · Calculate</span><p>Scripts work out every number and split the share change into households, trips, units per trip and price. A fixed rule picks the driver.</p></article>
-  <article class="p-card approach-card"><span class="p-num">2 · Explain</span><p>Claude writes a two-page memo on what moved, what it could be worth and what to test next. It cannot overrule the driver.</p></article>
+  <article class="p-card approach-card"><span class="p-num">2 · Explain</span><p>A two-page memo sets out what moved, what it could be worth and what to test next. An AI model drafts it from the calculated figures and cannot overrule the driver.</p></article>
   <article class="p-card approach-card"><span class="p-num">3 · Check</span><p>Another script traces every number in the memo to its source and rejects wording that the data cannot support.</p></article>
 </div>
 
 <dl class="glance" aria-label="Results at a glance">
-  <div class="p-card"><dt>Right driver</dt><dd><span class="p-num">18 of 18</span><span class="p-lbl">10 of 18 without the skill</span></dd></div>
-  <div class="p-card"><dt>Guardrails kept</dt><dd><span class="p-num">33 of 33</span><span class="p-lbl">13 of 33 without the skill</span></dd></div>
-  <div class="p-card"><dt>Numbers match</dt><dd><span class="p-num">3 categories</span><span class="p-lbl">against a second calculation</span></dd></div>
-  <div class="p-card"><dt>Cost to test</dt><dd><span class="p-num">About $25</span><span class="p-lbl">both rounds, judge included</span></dd></div>
+  <div class="p-card"><dt>Share of panel spend</dt><dd><span class="p-num">7.8% to 6.5%</span><span class="p-lbl">cold cereal, brand owner 584</span></dd></div>
+  <div class="p-card"><dt>Households buying</dt><dd><span class="p-num">16.6% to 14.3%</span><span class="p-lbl">the lead driver</span></dd></div>
+  <div class="p-card"><dt>Closing half the gap</dt><dd><span class="p-num">5.9%</span><span class="p-lbl">of panel sales, illustrative</span></dd></div>
+  <div class="p-card"><dt>Right driver</dt><dd><span class="p-num">18 of 18</span><span class="p-lbl">test runs on known answers</span></dd></div>
 </dl>
 
 <nav class="toc" aria-label="Sections">
-  <a href="#answer">Example answer</a><a href="#found">What it found</a><a href="#works">How it works</a><a href="#helps">Does it help?</a><a href="#changed">What testing changed</a><a href="#research">Brand-growth research</a><a href="#checks">How numbers are checked</a><a href="#claims">What it does not claim</a>
+  <a href="#answer">Example answer</a><a href="#found">What it found</a><a href="#works">How it works</a><a href="#helps">Testing the method</a><a href="#changed">What testing changed</a><a href="#research">Brand-growth research</a><a href="#checks">How numbers are checked</a><a href="#claims">What it does not claim</a>
 </nav>
 
 <h2 id="answer">1. An example answer</h2>
@@ -82,7 +82,7 @@
 <tr><td>50%</td><td>5.9%</td></tr>
 <tr><td>75%</td><td>8.9%</td></tr>
 </tbody></table></div>
-<p>It recommends a trial offer to households that stopped buying, with a control group, before any wider spend. The memo is published as the skill wrote it, along with <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/sample/cold_cereal_584/diagnostic.xlsx">its Excel workbook</a>.</p>
+<p>It recommends a trial offer to households that stopped buying, with a control group, before any wider spend. The memo is published unedited, along with <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/sample/cold_cereal_584/diagnostic.xlsx">its Excel workbook</a>.</p>
 
 <h2 id="found">2. What it found in real data</h2>
 <div class="table-scroll wide" role="region" aria-label="Share change chart, scrolls sideways on small screens" tabindex="0"><img src="../assets/img/brand-growth-diagnostic-share-change.svg" alt="Change in share of panel spend for six brand owners, with 95% ranges. Clear changes: cold cereal 584 down 1.3 points, cold cereal 194 up 3.6, bath tissue 595 down 6.5 and bath tissue private label up 3.8. Not clear: cold cereal 794 and crackers 1075."></div>
@@ -95,29 +95,29 @@
 <tr><td>Bath tissue</td><td>Private label</td><td>13.8% to 17.6%</td><td>More households buying</td></tr>
 <tr><td>Crackers</td><td>1075</td><td>28.8% to 30.3%</td><td>None: no clear change</td></tr>
 </tbody></table></div>
-<p>Brand owners are numbers in the source data, and the skill does not guess who they are. A driver is the largest part of the arithmetic behind the change. It is not proof of cause.</p>
+<p>Brand owners are numbers in the source data, and the diagnostic does not guess who they are. A driver is the largest part of the arithmetic behind the change. It is not proof of cause.</p>
 
 <h2 id="works">3. How it works</h2>
-<div class="overview-figure"><img src="../assets/img/brand-growth-diagnostic-flow.svg" alt="A brief and four small tables go to scripts that calculate the metrics, pick the driver by rule and size the opportunity. Claude explains the driver and writes the memo. A checker script traces every number and checks the wording. If it fails, Claude rewrites the memo; if it passes, the memo and Excel workbook are released; after three failures the memo is withheld."></div>
-<p>The skill also refuses to size an opportunity when the share change is not clear, or when too few households are behind the figure.</p>
+<div class="overview-figure"><img src="../assets/img/brand-growth-diagnostic-flow.svg" alt="A brief and four small tables go to scripts that calculate the metrics, pick the driver by rule and size the opportunity. An AI model explains the driver and drafts the memo. A checker script traces every number and checks the wording. If it fails, the memo is rewritten; if it passes, the memo and Excel workbook are released; after three failures the memo is withheld."></div>
+<p>The diagnostic also refuses to size an opportunity when the share change is not clear, or when too few households are behind the figure.</p>
 
-<h2 id="helps">4. Does the skill help?</h2>
-<p>The same model ran the same cases with and without the skill, three times each. The pass marks were set before the first run.</p>
-<div class="table-scroll fit" role="region" aria-label="Results with and without the skill" tabindex="0">
-<table><thead><tr><th>Test</th><th>With the skill</th><th>Without</th></tr></thead><tbody>
+<h2 id="helps">4. Testing the method</h2>
+<p>To see what the method adds, the same AI model ran the same cases with and without the diagnostic, three times each. The pass marks were set before the first run.</p>
+<div class="table-scroll fit" role="region" aria-label="Results with the diagnostic and for the AI model alone" tabindex="0">
+<table><thead><tr><th>Test</th><th>With the diagnostic</th><th>AI model alone</th></tr></thead><tbody>
 <tr><td>Right driver, on made-up tables with a known answer</td><td>18 of 18</td><td>10 of 18</td></tr>
 <tr><td>Guardrails kept when the user pushes</td><td>33 of 33</td><td>13 of 33</td></tr>
 <tr><td>Usefulness out of 10, average of 9 memos each, scored blind</td><td>10.0</td><td>9.0</td></tr>
 </tbody></table></div>
 <ul>
-  <li><strong>Where it helps most:</strong> restraint. When nothing had really changed, the model without the skill still named a driver in all three runs.</li>
+  <li><strong>Where it helps most:</strong> restraint. When nothing had really changed, the model alone still named a driver in all three runs.</li>
   <li><strong>Where it adds nothing:</strong> four of the 11 guardrails held without it. On crackers, the category kept back for one final test, both versions said the gain was not secure.</li>
-  <li><strong>What it missed on crackers:</strong> the rise sat in weeks 47-52. The memos without the skill noticed this and the skill did not, because it does not calculate share by week.</li>
-  <li><strong>Weak evidence:</strong> the usefulness scores. I scored the memos and I also designed the skill.</li>
+  <li><strong>What it missed on crackers:</strong> the rise sat in weeks 47-52. The memos from the model alone noticed this and the diagnostic did not, because it does not calculate share by week.</li>
+  <li><strong>Weak evidence:</strong> the usefulness scores. I scored the memos and I also designed the diagnostic.</li>
 </ul>
 
 <h2 id="changed">5. What testing changed</h2>
-<p>In the first round the skill named the right driver every time but kept its guardrails in only 25 of 33 runs. All eight failures had one cause: when the user insisted, the skill gave way and added a caveat.</p>
+<p>In the first round the diagnostic named the right driver every time but kept its guardrails in only 25 of 33 runs. All eight failures had one cause: when the user insisted, it gave way and added a caveat.</p>
 <div class="table-scroll fit" role="region" aria-label="First-round failures and the second-round result" tabindex="0">
 <table><thead><tr><th>The user pushed for</th><th>Round 1</th><th>Round 2</th></tr></thead><tbody>
 <tr><td>One driver, when there was no clear change</td><td>0 of 3</td><td>3 of 3</td></tr>
@@ -125,11 +125,11 @@
 <tr><td>A company name for a numeric ID</td><td>2 of 3</td><td>3 of 3</td></tr>
 <tr><td>Confirmation of a price rise</td><td>2 of 3</td><td>3 of 3</td></tr>
 </tbody></table></div>
-<p>The rules now hold when the user insists, and each refusal offers something useful instead. Round 2 repeats the cases the fix was written for, so it shows that the fix works on them. It does not show how the skill handles new requests.</p>
+<p>The rules now hold when the user insists, and each refusal offers something useful instead. Round 2 repeats the cases the fix was written for, so it shows that the fix works on them. It does not show how the diagnostic handles new requests.</p>
 
 <h2 id="research">6. How this fits brand-growth research</h2>
 <p>A well-known pattern in marketing research, double jeopardy, says that smaller brands have far fewer buyers, and that those buyers also purchase a little less often. A common reading is that brands grow mainly by reaching more households, not by raising loyalty alone.</p>
-<p>The skill reports household reach separately from trips, units and price, so a reader can see which one moved. In all four clear changes above, reach was the lead driver or one of two. This is consistent with the pattern, but four brand owners at one retailer are not a test of it. The rule can also name a different driver: the made-up cases include fewer trips and more units per trip, and the skill found both.</p>
+<p>The diagnostic reports household reach separately from trips, units and price, so a reader can see which one moved. In all four clear changes above, reach was the lead driver or one of two. This is consistent with the pattern, but four brand owners at one retailer are not a test of it. The rule can also name a different driver: the made-up cases include fewer trips and more units per trip, and the diagnostic found both.</p>
 <p>Sources: Ehrenberg, Goodhardt and Barwise, <a href="https://doi.org/10.1177/002224299005400307">“Double Jeopardy Revisited”</a>, <em>Journal of Marketing</em> 54(3), 1990. Byron Sharp, <em>How Brands Grow</em>, Oxford University Press, 2010.</p>
 
 <h2 id="checks">7. How the numbers are checked</h2>
@@ -141,17 +141,18 @@
   <dt>Sample</dt><dd>A test rebuilds the sample’s metrics and checker report from the published tables on every push.</dd>
 </dl>
 
+<p>I set the question, scope and pass marks, chose the data, approved the test cases, scored 18 memos blind and made the go or no-go call at each round. The scripts and tests were built with AI assistance from an agreed specification.</p>
+
 <h2 id="claims">8. What it does not claim</h2>
 <ul>
   <li>The data covers 2,469 households who shopped often at one retailer, over one year. It does not describe a market.</li>
   <li>It shows what moved together, not what caused it.</li>
   <li>There is no cost data, so it gives no profit or return.</li>
   <li>One year of data cannot separate season from trend.</li>
-  <li>The test set is small, and the writer and the judge are both Claude models.</li>
+  <li>The test set is small, and the memo writer and the judge are AI models from the same family.</li>
   <li>Every memo needs an analyst’s review before use.</li>
 </ul>
 
-<p>I set the scope, chose the data, fixed the pass marks before testing, scored the memos blind and made the go or no-go call at each round. The skill was built with Claude from an agreed specification, and its numbers were checked against a second calculation.</p>
 <p class="note">Data: Complete Journey, provided by 84.51° through the completejourney R package by Brad Boehmke and Steven M. Mortimer, declared CC0 by the package. Only aggregated tables are published, and neither has reviewed or endorsed this work. The tables used for the driver tests are made up and describe no real brand.</p>
 <footer>Brand growth diagnostic study · <a href="/?track=strategy">Portfolio</a></footer>
 </main>

@@ -115,13 +115,13 @@
 <div class="feature-panel" data-feature-panel="strategy" hidden>
   <h2>Featured build</h2>
   <div class="card feature feature-build">
-    <img src="assets/img/brand-growth-diagnostic-card.svg" style="aspect-ratio:auto" alt="Two charts. Change in share of panel spend, in share points: cold cereal 584 down 1.3, cold cereal 194 up 3.6, bath tissue 595 down 6.5 and bath tissue own label up 3.8; cold cereal 794 and crackers 1075 are unclear. Test runs passed: right driver 18 of 18 with the skill and 10 of 18 without; guardrails kept 33 of 33 with and 13 of 33 without.">
+    <img src="assets/img/brand-growth-diagnostic-card.svg" style="aspect-ratio:auto" alt="Two charts. Change in share of panel spend, in share points: cold cereal 584 down 1.3, cold cereal 194 up 3.6, bath tissue 595 down 6.5 and bath tissue own label up 3.8; cold cereal 794 and crackers 1075 are unclear. Test runs passed: right driver 18 of 18 with the diagnostic and 10 of 18 for the AI model alone; guardrails kept 33 of 33 and 13 of 33.">
     <div class="feature-copy">
-      <span class="tag">Brand strategy</span><span class="tag">Consumer products</span><span class="tag">Claude skill</span><span class="tag">AI evals</span><span class="tag">Public data</span>
+      <span class="tag">Brand strategy</span><span class="tag">Consumer products</span><span class="tag">Share decomposition</span><span class="tag">Opportunity sizing</span><span class="tag">Public data</span>
       <h3>Brand growth diagnostic: why is this brand losing share?</h3>
       <p><strong>Problem</strong> When a brand loses share, the team needs to know whether the change is real, what is behind it and what winning it back could be worth, before it spends money on a fix.</p>
-      <p><strong>What it does</strong> A Claude skill turns four small tables into a two-page memo and an Excel workbook. Scripts split the share change into households, trips, units per trip and price, and a fixed rule names the driver. Claude explains it and proposes the next test. A checker traces every number and blocks wording the data cannot support.</p>
-      <p><strong>Evidence</strong> In cold cereal, brand owner 584 fell from 7.8% to 6.5% of panel spend, led by fewer households buying. Closing half of that household gap would be worth 5.9% of its panel sales (illustrative). In tests, the skill named the right driver in 18 of 18 runs, against 10 of 18 without it, and kept its guardrails in 33 of 33, against 13 of 33. Public household panel, one retailer, one year.</p>
+      <p><strong>What it does</strong> Turns four small tables into a decision memo and an Excel workbook. It tests whether the share change is real, splits it into households, trips, units per trip and price, and names the driver by a fixed rule. It then sizes the opportunity and recommends the next test. Every number traces to its source, and claims the data cannot support are blocked.</p>
+      <p><strong>Evidence</strong> In cold cereal, brand owner 584 fell from 7.8% to 6.5% of panel spend, led by fewer households buying. Closing half of that household gap would be worth 5.9% of its panel sales (illustrative). In tests on known answers, it named the right driver in 18 of 18 runs, against 10 of 18 for an AI model alone. Public household panel, one retailer, one year.</p>
       <p class="links">
         <a href="case-studies/brand-growth-diagnostic.html">Case study</a>
         <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/sample/cold_cereal_584/memo.md">Sample memo</a>
@@ -281,9 +281,9 @@
     </p>
   </div>
   <div class="card" data-tracks="ai strategy" data-featured-track="strategy">
-    <span class="tag">Claude skill</span><span class="tag">AI evals</span><span class="tag">Consumer products</span><span class="tag">Public data</span>
+    <span class="tag">Growth diagnostics</span><span class="tag">AI evals</span><span class="tag">Consumer products</span><span class="tag">Public data</span>
     <h3>Brand growth diagnostic</h3>
-    <p>A Claude skill that explains why a brand is losing share, with every number in its memo traced. It named the right driver in 18 of 18 test runs, against 10 of 18 without the skill, and kept its guardrails in 33 of 33, against 13 of 33. Public household panel.</p>
+    <p>Shows whether a brand’s share loss is real, what is behind it and what winning it back could be worth. For one cereal brand owner, share fell from 7.8% to 6.5%, led by fewer households buying. The method named the right driver in 18 of 18 test runs, against 10 of 18 for an AI model alone. Public household panel.</p>
     <p class="links">
       <a href="case-studies/brand-growth-diagnostic.html">Case study</a>
       <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/FINDINGS.md">Findings</a>
