@@ -30,7 +30,7 @@ class EngineeringTrackCheck(unittest.TestCase):
         self.assertIn('data-track-filter="engineering"', HTML)
         self.assertIn('const queryTrack = url.searchParams.get("track");', HTML)
         self.assertIn('data-feature-panel="engineering"', HTML)
-        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
+        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "strategy", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
 
         matching = [card for card in cards() if query_track in card["tracks"]]
         self.assertEqual(len(matching), 5)

@@ -9,6 +9,7 @@
 (() => {
   const tracks = {
     "private-markets": ["Product builds for private-markets and deal workflows", "Deal intelligence, allocation controls, evidence-gated IC memos and IT separation planning.", "Private markets and deal workflow builds – Portfolio"],
+    strategy: ["Strategy and commercial analysis", "Brand growth, value creation and investment choices, with the evidence behind each answer.", "Strategy and commercial analysis – Portfolio"],
     data: ["Data platforms and governance", "Event-driven pipelines, entity mastering, lineage and AI-ready warehouses.", "Data platforms and governance – Portfolio"],
     quant: ["Quant research and risk models", "Credit risk, margin and financing optimisation, pre-registered studies and forecasting.", "Quant research and risk models – Portfolio"],
     ai: ["Applied ML and GenAI", "Forecasting, retrieval, evaluation and controls.", "Kakali Bandyopadhyay · Applied AI: use-case assessment, evaluation and controls"],
@@ -57,6 +58,7 @@
   <button type="button" class="filter-chip" data-track-filter="all" aria-pressed="true">All</button>
   <button type="button" class="filter-chip" data-track-filter="ai" aria-pressed="false">AI &amp; ML</button>
   <button type="button" class="filter-chip" data-track-filter="private-markets" aria-pressed="false">Private markets</button>
+  <button type="button" class="filter-chip" data-track-filter="strategy" aria-pressed="false">Strategy</button>
   <!-- Parked tracks: remove "hidden data-parked" to show the chip again. URLs ?track=m-and-a and ?track=transformation keep working. -->
   <button type="button" class="filter-chip" data-track-filter="m-and-a" aria-pressed="false" hidden data-parked="true">M&amp;A</button>
   <button type="button" class="filter-chip" data-track-filter="data" aria-pressed="false">Data</button>
@@ -108,6 +110,25 @@
       <a href="https://kakali-bandyopadhyay.github.io/life-ai-value-chain/">Live dashboard</a>
       <a href="https://github.com/kakali-bandyopadhyay/life-ai-value-chain">Code</a>
     </p>
+  </div>
+</div>
+<div class="feature-panel" data-feature-panel="strategy" hidden>
+  <h2>Featured build</h2>
+  <div class="card feature feature-build">
+    <img src="assets/img/brand-growth-diagnostic-card.svg" style="aspect-ratio:auto" alt="Two charts. Change in share of panel spend, in share points: cold cereal 584 down 1.3, cold cereal 194 up 3.6, bath tissue 595 down 6.5 and bath tissue own label up 3.8; cold cereal 794 and crackers 1075 are unclear. Test runs passed: right driver 18 of 18 with the skill and 10 of 18 without; guardrails kept 33 of 33 with and 13 of 33 without.">
+    <div class="feature-copy">
+      <span class="tag">Brand strategy</span><span class="tag">Consumer products</span><span class="tag">Claude skill</span><span class="tag">AI evals</span><span class="tag">Public data</span>
+      <h3>Brand growth diagnostic: why is this brand losing share?</h3>
+      <p><strong>Problem</strong> When a brand loses share, the team needs to know whether the change is real, what is behind it and what winning it back could be worth, before it spends money on a fix.</p>
+      <p><strong>What it does</strong> A Claude skill turns four small tables into a two-page memo and an Excel workbook. Scripts split the share change into households, trips, units per trip and price, and a fixed rule names the driver. Claude explains it and proposes the next test. A checker traces every number and blocks wording the data cannot support.</p>
+      <p><strong>Evidence</strong> In cold cereal, brand owner 584 fell from 7.8% to 6.5% of panel spend, led by fewer households buying. Closing half of that household gap would be worth 5.9% of its panel sales (illustrative). In tests, the skill named the right driver in 18 of 18 runs, against 10 of 18 without it, and kept its guardrails in 33 of 33, against 13 of 33. Public household panel, one retailer, one year.</p>
+      <p class="links">
+        <a href="case-studies/brand-growth-diagnostic.html">Case study</a>
+        <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/sample/cold_cereal_584/memo.md">Sample memo</a>
+        <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/FINDINGS.md">Findings</a>
+        <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic">Code</a>
+      </p>
+    </div>
   </div>
 </div>
 <div class="feature-panel" data-feature-panel="private-markets" hidden>
@@ -249,7 +270,7 @@
       <a href="assets/deal-intelligence-case-study.pdf">PDF</a>
     </p>
   </div>
-  <div class="card" data-tracks="ai" data-featured-track="ai">
+  <div class="card" data-tracks="ai strategy" data-featured-track="ai">
     <span class="tag">AI</span><span class="tag">Governance case study</span>
     <h3>Life and protection AI: which use cases go forward, under what controls</h3>
     <p>14 AI use cases across a simulated UK life and protection insurer's value chain, gated by an internal risk tier before they are ranked, so high value cannot outweigh an unacceptable risk. The two shortlisted agents, an underwriting evidence summariser and a policy-admin data exception agent, each carry 12 traced controls and a recommend-only accountability table. Interactive: change the weights or the appetite and the ranking updates.</p>
@@ -257,6 +278,16 @@
       <a href="https://kakali-bandyopadhyay.github.io/life-ai-value-chain/case-study/">Read the case study</a>
       <a href="https://kakali-bandyopadhyay.github.io/life-ai-value-chain/">Live dashboard</a>
       <a href="https://github.com/kakali-bandyopadhyay/life-ai-value-chain">Code</a>
+    </p>
+  </div>
+  <div class="card" data-tracks="ai strategy" data-featured-track="strategy">
+    <span class="tag">Claude skill</span><span class="tag">AI evals</span><span class="tag">Consumer products</span><span class="tag">Public data</span>
+    <h3>Brand growth diagnostic</h3>
+    <p>A Claude skill that explains why a brand is losing share, with every number in its memo traced. It named the right driver in 18 of 18 test runs, against 10 of 18 without the skill, and kept its guardrails in 33 of 33, against 13 of 33. Public household panel.</p>
+    <p class="links">
+      <a href="case-studies/brand-growth-diagnostic.html">Case study</a>
+      <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic/blob/main/FINDINGS.md">Findings</a>
+      <a href="https://github.com/kakali-bandyopadhyay/brand-growth-diagnostic">Code</a>
     </p>
   </div>
   <div class="card" data-tracks="ai operations">
@@ -316,7 +347,7 @@
       <a href="assets/it-separation-exec-deck.pdf">Exec deck</a>
     </p>
   </div>
-  <div class="card" data-tracks="private-markets m-and-a">
+  <div class="card" data-tracks="private-markets m-and-a strategy">
     <span class="tag">Private markets</span><span class="tag">Value creation</span>
     <h3>PE value-creation and returns model</h3>
     <p>Synthetic mid-market buyout: scenarios, toggleable value levers, debt schedule, MOIC/IRR, quarterly VCP tracker and independent Python check.</p>
@@ -400,7 +431,7 @@
     </p>
   </div>
 
-  <div class="card" data-tracks="transformation operations" data-featured-track="transformation">
+  <div class="card" data-tracks="transformation operations strategy" data-featured-track="transformation">
   <span class="tag">Transformation</span><span class="tag">Delivery governance</span>
   <h3>Enterprise transformation delivery review</h3>
   <p>Simulated investment-manager portfolio: demand above capacity, a vendor failing quality and a regulatory date with no float, brought to five dated decisions. An 8-tab Excel model drives a 7-page pack; every printed figure traced to its cell.</p>
@@ -462,7 +493,7 @@ function applyTrack(track, { updateUrl = false, scroll = false } = {}) {
     const tracks = card.dataset.tracks.split(/\s+/);
     card.hidden = (track !== "all" && !tracks.includes(track)) || card.dataset.featuredTrack === track;
   });
-  const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "transformation", "engineering"].includes(track) ? track : "deal";
+  const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "strategy", "transformation", "engineering"].includes(track) ? track : "deal";
   const panelTrack = track === "quant" ? "quant" : featureTrack;
   const anyCard = cards.some((card) => !card.hidden);
   buildsHeading.hidden = !anyCard;

@@ -88,7 +88,7 @@ class PortfolioContentChecks(unittest.TestCase):
         self.assertEqual(PAGE.panels["deal"]["title"], DEAL_TITLE)
         self.assertEqual(PAGE.panels["ai"]["title"], LIFE_AI_TITLE)
         self.assertEqual(PAGE.panels["private-markets"]["title"], PE_TITLE)
-        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
+        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "strategy", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
         self.assertIn('const queryTrack = url.searchParams.get("track");', HTML)
 
     def test_insurance_card_remains_in_ai_grid(self):
@@ -142,9 +142,9 @@ class PortfolioContentChecks(unittest.TestCase):
         self.assertIn('data-track-filter="operations" aria-pressed="false">Operations</button>\n  <button type="button" class="filter-chip" data-track-filter="transformation" aria-pressed="false" hidden data-parked="true">Transformation</button>', HTML)
         self.assertIn('transformation: ["Enterprise transformation and delivery", "Portfolio, capacity, vendor and commercial decisions, with every figure traced to its source.", "Transformation and delivery builds – Portfolio"]', HTML)
         self.assertIn('<div class="feature-panel" data-feature-panel="transformation" hidden>', HTML)
-        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
+        self.assertIn('const featureTrack = ["ai", "data", "operations", "m-and-a", "private-markets", "strategy", "transformation", "engineering"].includes(track) ? track : "deal";', HTML)
         grid = next(c for c in PAGE.cards if c["title"] == "Enterprise transformation delivery review")
-        self.assertEqual(grid["tracks"], ["transformation", "operations"])
+        self.assertEqual(grid["tracks"], ["transformation", "operations", "strategy"])
         self.assertEqual(grid["featured_track"], "transformation")
         expected_links = [
             "case-studies/transformation-delivery-review.html",
