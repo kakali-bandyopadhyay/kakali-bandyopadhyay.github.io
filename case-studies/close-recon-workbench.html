@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is this fund close ready to sign? · case study</title>
+<meta name="description" content="A daily fund-close reconciliation workbench on synthetic data: feed completeness, matching, break ageing and a three-person sign-off that survives late data.">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261119p1">
+<style>
+.cs-hero{background:linear-gradient(135deg,#06334f 0%,#0b5785 55%,#137bb8 100%)}
+.cs-chips span{white-space:nowrap}
+.cs-main .glance .p-card{border-top:4px solid var(--flow)}
+.cs-main .glance .p-num{display:block;font-size:18px;line-height:1.2;font-weight:700;color:var(--flow)}
+.cs-main .glance .p-lbl{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.approach-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.approach-card p{margin:7px 0 0}
+.overview-figure{max-width:520px;margin:14px auto 6px}
+.overview-figure img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0 18px;-webkit-overflow-scrolling:touch}
+.table-scroll table{min-width:760px;margin:0}
+.table-scroll th{position:sticky;top:0;background:var(--card)}
+.evidence-register{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.evidence-register dt,.evidence-register dd{margin:0;padding:9px 11px;border-bottom:1px solid var(--line)}
+.evidence-register dt{font-weight:700;background:var(--accent-bg);color:var(--accent)}
+.evidence-register dd{overflow-wrap:anywhere}
+@media(max-width:600px){.evidence-register{grid-template-columns:1fr}.evidence-register dt{border-bottom:0;padding-bottom:2px}.evidence-register dd{padding-top:3px}}
+@media(max-width:600px){.approach-cards{grid-template-columns:minmax(0,1fr)}}
+.table-scroll.wide{padding:8px;background:#fff}
+.table-scroll.wide img{display:block;width:100%;min-width:820px;height:auto;border:0}
+</style>
+</head>
+<body>
+<header class="cs-hero">
+<div class="cs-hero-inner">
+<nav><a href="/?track=operations">← Portfolio</a></nav>
+<span class="cs-pill">Case study · simulated scenario · synthetic data · worked example</span>
+<h1>Is this fund close ready to sign – and what happens when the data changes afterwards?</h1>
+<p class="cs-lede">29 of 29 matching rows, 18 of 18 break-ageing rows and 104 of 104 sign-off transitions agree with the fixture workbook · 217 tests, 0 skipped</p>
+<div class="cs-chips"><span>Java 25</span><span>Spring Boot 4.1.2</span><span>Kafka</span><span>PostgreSQL</span><span>Testcontainers</span><span>Reconciliation</span><span>Maker–checker</span><span>Audit chain</span></div>
+<p class="cs-actions">
+  <a class="cs-btn primary" href="https://github.com/kakali-bandyopadhyay/close-recon-workbench/blob/main/FINDINGS.md">Read the findings</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/close-recon-workbench/blob/main/DESIGN.md">Design</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/close-recon-workbench">Code</a>
+</p>
+</div>
+</header>
+
+<main class="cs-main">
+<h2 id="problem">The problem</h2>
+<div class="callout lead-problem">
+<p>Before a fund's daily close is signed, its own records have to agree with the custodian's and the prime broker's. Some differences are real breaks, some are timing, and some only appear because a feed is missing. Then a corrected or late file arrives, and the people who have already signed need to know whether their signature still stands.</p>
+</div>
+
+<h2 id="approach">The approach</h2>
+<div class="approach-cards" aria-label="Three steps in the daily close">
+  <article class="p-card approach-card"><span class="p-num">1 · Match</span><p>Check that every expected feed is complete, then match positions, cash and trades in a fixed order. A day still incomplete at cutoff is flagged. Anything unclear becomes a break with a reason code.</p></article>
+  <article class="p-card approach-card"><span class="p-num">2 · Age</span><p>Follow each break from day to day in business days. A missing feed never makes a break look resolved.</p></article>
+  <article class="p-card approach-card"><span class="p-num">3 · Sign</span><p>Three different people prepare, review and approve. A complete set of new data restarts the sign-off, and a locked close is never overwritten.</p></article>
+</div>
+
+<dl class="glance" aria-label="Close recon workbench at a glance">
+  <div class="p-card ok"><dt>Matching</dt><dd><span class="p-num">29 / 29</span><span class="p-lbl">day-one fixture rows</span></dd></div>
+  <div class="p-card ok"><dt>Break ageing</dt><dd><span class="p-num">18 / 18</span><span class="p-lbl">fixture rows, four snapshots</span></dd></div>
+  <div class="p-card ok"><dt>Sign-off</dt><dd><span class="p-num">104 / 104</span><span class="p-lbl">transition-table rows</span></dd></div>
+  <div class="p-card"><dt>Tests</dt><dd><span class="p-num">217</span><span class="p-lbl">0 failed, 0 skipped</span></dd></div>
+</dl>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#matching">Matching</a><a href="#ageing">Break ageing</a><a href="#signoff">Sign-off and late data</a><a href="#testing">What testing changed</a><a href="#platform">The platform</a><a href="#checks">How results are checked</a><a href="#claims">What it does not claim</a>
+</nav>
+
+<h2 id="matching">1. Matching</h2>
+<p>Positions are compared with the custodian and prime broker, cash balances and movements with the custodian, and trades with the prime broker. The matcher runs in a fixed order: normalise security IDs, pair exact records, pair within tolerance, then try bounded many-to-one groups. What is left gets a reason code. Four cases from the day-one fixture show how it decides:</p>
+<div class="table-scroll" role="region" aria-label="Four matching cases from the day-one fixture" tabindex="0">
+<table><thead><tr><th>Case</th><th>Internal records</th><th>External record</th><th>Result</th></tr></thead><tbody>
+<tr><td>Three trades, one block</td><td>300 + 300 + 400 units</td><td>1,000 units</td><td>Matched as a group</td></tr>
+<tr><td>More than one possible answer</td><td>Cash of 100, 200, 100 and 200</td><td>300</td><td>Break: <code>MANY_TO_ONE_AMBIGUOUS</code>. It does not guess</td></tr>
+<tr><td>Two close pairs, tolerance 0.02</td><td>1,000.00 and 1,000.03</td><td>1,000.01 and 999.98</td><td>1,000.00 pairs with 1,000.01; the other two become an <code>AMOUNT_DIFF</code> break of 0.05</td></tr>
+<tr><td>Closing balance out by 25</td><td>105,000</td><td>104,975</td><td>Break: <code>BALANCE_DIFF</code>, explained by a 25.00 cash-movement break on the same account</td></tr>
+</tbody></table></div>
+<p>The third case is a deliberate trade-off. Taking the closest pair first is easy to explain to an operations team, but an optimal assignment would have matched both pairs. The design document records that cost.</p>
+
+<h2 id="ageing">2. Break ageing</h2>
+<div class="overview-figure"><img src="../assets/img/close-recon-workbench-card.svg" width="400" height="298" alt="Break timeline for 23 to 29 December from the synthetic fixture: break 1 has been open for 3 business days, break 2 was resolved and came back, breaks 3 and 4 are resolved and break 5 is new. On 28 December the feed was incomplete, so no break was resolved. Below it, the three sign-off steps: prepare, review, then approve and lock."></div>
+<ul>
+  <li>Open age counts business days, in buckets of 0–1, 2–5, 6–10, 11–30 and more than 30.</li>
+  <li>If a resolved break comes back, it starts a new episode with its own age. The earlier episode stays on record.</li>
+  <li>On 28 December the feed was incomplete. That run is visible, but it cannot resolve a break.</li>
+  <li>Episodes are recalculated from the runs, so a correction updates the history. Commentary is stored by break and date, and stays attached.</li>
+</ul>
+
+<h2 id="signoff">3. Sign-off and late data</h2>
+<div class="table-scroll wide" role="region" aria-label="Close versions diagram, scrolls sideways on small screens" tabindex="0"><img src="../assets/img/close-recon-workbench-versions.svg" alt="Before the lock, a completed correction batch makes version 1 stale and version 2 opens for three people to sign. Version 2 is locked. Late data after the lock raises a post-close exception, which is either carried forward to the next open close or handled by reopening: version 3 is signed and locked, and version 2 is kept unchanged."></div>
+<p>The service refuses a step when it should not go ahead, and says why:</p>
+<div class="table-scroll" role="region" aria-label="Reasons a sign-off step is refused" tabindex="0">
+<table><thead><tr><th>When</th><th>Response</th></tr></thead><tbody>
+<tr><td>The person has the wrong role for the step</td><td>403</td></tr>
+<tr><td>The step is not allowed from the current state, or the run is no longer the latest</td><td>409</td></tr>
+<tr><td>The step is still allowed, but the close changed after the person opened it</td><td>412</td></tr>
+<tr><td>The same person already signed another step, commentary is missing, or a late-data exception is still open</td><td>422</td></tr>
+</tbody></table></div>
+<p>Commentary is required when a break's effect is above USD 10,000, or when another coded condition applies. Every transition is added to an audit chain in which each record after the first carries the hash of the one before it.</p>
+
+<h2 id="testing">4. What testing changed</h2>
+<div class="table-scroll" role="region" aria-label="Issues found in testing, the change made and the proof" tabindex="0">
+<table><thead><tr><th>What testing showed</th><th>What changed</th><th>Proof</th></tr></thead><tbody>
+<tr><td>A late record for one date could affect another date's close</td><td>One lock per fund, instead of one per fund and date</td><td>The cross-date race tests fail with the lock switched off and pass with it on</td></tr>
+<tr><td>An exception opened after the prepare step could still be open at approval</td><td>Approval checks open exceptions again</td><td>A dedicated guard test</td></tr>
+<tr><td>Start time did not reliably order overlapping runs</td><td>Runs get a sequence number while the fund lock is held</td><td>A test in which the older run finishes last</td></tr>
+<tr><td>Matching time grew about fourfold when records doubled</td><td>Each pass looks records up by bucket</td><td>20,000 records: from 29–47 s to under 1 s, with identical results (one timed run per record type, single workstation)</td></tr>
+</tbody></table></div>
+<p>The fund lock has a cost: dates within one fund run one after another, while separate funds can run side by side.</p>
+
+<h2 id="platform">5. The platform</h2>
+<div class="table-scroll wide" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" tabindex="0"><img src="../assets/img/close-recon-workbench-architecture.svg" alt="Simplified architecture in three stages. Intake: feeds and batch manifests are checked, deduplicated and stored, and invalid messages go to dead-letter topics. Reconcile: a run identified by a hash of its inputs goes through data-quality checks, the matcher and break ageing. Sign off: close versions feed a hash-linked audit chain and an outbox that publishes to an events topic."></div>
+<p>Simplified view. The <a href="https://github.com/kakali-bandyopadhyay/close-recon-workbench/blob/main/docs/architecture.mmd">full diagram</a> is in the repository.</p>
+<ul>
+  <li>Kafka messages can arrive twice. Repeats are recognised by source and message ID, and the same ID with different content is flagged as a conflict.</li>
+  <li>A run's ID is a hash of its messages, manifests, reference data, rules and matcher version, so the same inputs give the same run.</li>
+  <li>State changes and their events are saved in one database transaction, then published in order. Delivery is at least once.</li>
+  <li>Matching, ageing and sign-off rules are plain Java with no Spring dependency, so they are tested without a database.</li>
+  <li>REST routes cover closes, breaks, exceptions and audit checks, with JSON and CSV reports.</li>
+</ul>
+
+<h2 id="checks">6. How the results are checked</h2>
+<dl class="evidence-register">
+  <dt>Matching</dt><dd><code>K1Day1OracleTest</code>: 29 of 29 day-one rows from the fixture workbook.</dd>
+  <dt>Break ageing</dt><dd><code>EpisodeOracleTest</code>: 18 of 18 rows across four snapshots.</dd>
+  <dt>Sign-off</dt><dd><code>TransitionTableTest</code>: 104 of 104 rows, covering allowed and refused steps.</dd>
+  <dt>Simulated feeds</dt><dd>Three seeds with 12,921 labelled rows each: recall, precision and reason-code accuracy of 1.000000. This is expected by construction, because the simulator creates the break types the matcher defines. It checks the implementation, not accuracy on real data.</dd>
+  <dt>Whole lifecycle</dt><dd><code>CloseLifecycleE2ETest</code>: feeds through to matching, sign-off, late data, reopen and audit check, with PostgreSQL and Kafka in containers.</dd>
+</dl>
+
+<h2 id="claims">7. What it does not claim</h2>
+<ul>
+  <li>All data is synthetic. Real custodian formats such as SWIFT and ISO 20022 are not covered.</li>
+  <li>It does not calculate NAV, process corporate actions or convert breaks between currencies. USD is used for materiality only.</li>
+  <li>There is no operator screen: the workbench is used through its API and reports.</li>
+  <li>Sign-in uses three local demo users, not a real identity service.</li>
+  <li>It has not been load-tested, and Kafka runs as a single broker.</li>
+  <li>One very large group of similar records would still be slow to match.</li>
+</ul>
+
+<p>The matcher, break episodes and ageing, and the close-version and sign-off domain (<code>crw-core</code> packages <code>match</code>, <code>ageing</code>, <code>signoff</code>) were designed and written by me, with oracle tests from my own Excel fixtures. The service, persistence, messaging and simulator were designed by me and built with an AI coding agent from written specs, with each step reviewed against a definition of done.</p>
+<p class="note">Simulated scenario with synthetic funds, records and users. It contains no real fund, firm or custodian information.</p>
+<footer>Fund-close reconciliation study · <a href="/?track=operations">Portfolio</a></footer>
+</main>
+</body>
+</html>

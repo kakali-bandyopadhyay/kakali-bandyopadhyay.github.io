@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph BEFORE["Before the lock"]
+    direction TB
+    A["Version 1<br/>prepared, reviewed"] -->|"correction batch completes"| B["Version 1 is stale"]
+    B --> C["Version 2 opens<br/>three people sign"]
+  end
+  C ==> L["Version 2<br/>LOCKED"]
+  L -->|"late data"| X["Post-close<br/>exception"]
+  subgraph AFTER["After the lock"]
+    direction TB
+    X -->|"carry forward"| N["Item goes to the<br/>next open close"]
+    X -->|"reopen"| V["Version 3 signed<br/>and locked; version 2<br/>kept unchanged"]
+  end

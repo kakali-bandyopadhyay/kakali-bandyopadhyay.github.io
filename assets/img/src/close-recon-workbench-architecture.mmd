@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph IN["1 · Intake"]
+    direction TB
+    F[["Position, cash,<br/>trade feeds"]] --> I["Validate and<br/>deduplicate"]
+    M[["Batch<br/>manifests"]] --> I
+    I --> S[("Immutable<br/>staging")]
+    I -.->|"invalid"| D[["Dead-letter<br/>topics"]]
+  end
+  subgraph RE["2 · Reconcile"]
+    direction TB
+    R["Run: ID is a hash<br/>of its inputs"] --> Q["Data-quality checks"]
+    Q --> T["Matcher"]
+    T --> G["Break episodes<br/>and ageing"]
+  end
+  subgraph SO["3 · Sign off"]
+    direction TB
+    C["Close versions,<br/>three-person sign-off"] --> A[("Hash-linked<br/>audit chain")]
+    C --> O[("Outbox")]
+    O --> E[["Events topic"]]
+  end
+  IN ==>|"complete,<br/>or cutoff"| RE
+  RE ==>|"complete<br/>run"| SO
