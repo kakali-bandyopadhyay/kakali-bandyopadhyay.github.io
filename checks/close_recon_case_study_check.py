@@ -37,7 +37,7 @@ class CloseReconCaseStudyCheck(unittest.TestCase):
 
     def test_section_order(self):
         self.assertEqual(re.findall(r'<h2 id="([^"]+)">', PAGE),
-                         ["problem", "approach", "matching", "ageing", "signoff", "testing", "platform", "checks", "claims"])
+                         ["problem", "approach", "matching", "books", "ageing", "signoff", "testing", "platform", "checks", "claims"])
 
     def test_links_and_images_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', PAGE))
@@ -57,8 +57,11 @@ class CloseReconCaseStudyCheck(unittest.TestCase):
         text = plain(PAGE)
         for shown, source, where in (
             ("29 of 29", "29/29 rows", FINDINGS), ("18 of 18", "18/18 rows across four snapshots", FINDINGS),
-            ("104 of 104", "104/104 rows", FINDINGS), ("217 tests, 0 skipped", "217 total, 0 failed, 0 errors, 0 skipped", FINDINGS),
-            ("12,921 labelled rows", "12,921 labelled rows per seed", FINDINGS), ("1.000000", "accuracy 1.000000", FINDINGS),
+            ("104 of 104", "104/104 rows", FINDINGS), ("361 tests, 0 skipped", "361 total, 0 failed, 0 errors, 0 skipped", FINDINGS),
+            ("12,921 labelled rows", "12,921 labelled rows per seed", FINDINGS),
+            ("2,422, 2,562 and 2,511 labelled rows", "2,422 / 2,562 / 2,511 labelled rows, 0 differences", FINDINGS),
+            ("17 relief cases", "| 17 cases |", FINDINGS), ("20 tax-lot case-dates", "| 20 case-dates |", FINDINGS), ("21 valuation cases", "| 21 cases |", FINDINGS),
+            ("about 200 positions, with 39 planted cases", "about 200 positions, 39 labelled cases", FINDINGS), ("1.000000", "accuracy 1.000000", FINDINGS),
             ("20,000 records: from 29–47 s to under 1 s", "from 29–47 s to under 1 s", FINDINGS),
             ("about fourfold", "about fourfold", FINDINGS), ("USD 10,000", "USD 10,000", DESIGN),
             ("0–1, 2–5, 6–10, 11–30", "`0–1`, `2–5`, `6–10`, `11–30`", DESIGN), ("Spring Boot 4.1.2", "| Spring Boot | 4.1.2 |", DESIGN),
@@ -84,6 +87,27 @@ class CloseReconCaseStudyCheck(unittest.TestCase):
         self.assertEqual((values("C24", "INT", "closing_balance"), values("C24", "EXT", "closing_balance")), ([105000], [104975]))
         self.assertEqual(outcomes("C24"), [("BREAK", "BALANCE_DIFF", "25.00")])
         self.assertEqual(outcomes("C18"), [("BREAK", "AMOUNT_DIFF", "25.00")])
+
+    def test_two_book_results_match_the_findings_tables(self):
+        def cells(source, label, occurrence=0):
+            return [line for line in source.splitlines() if label in line][occurrence]
+
+        for label, occurrence, shown in (("| Matched automatically |", 0, "Positions matched automatically"), ("| Breaks |", 0, "Position and valuation breaks"),
+                                         ("| Matched automatically |", 1, "Tax lots matched automatically"), ("| Breaks |", 1, "Tax-lot breaks")):
+            expected = [value.strip() for value in cells(FINDINGS, label, occurrence).strip("|").split("|")][-4:]
+            self.assertEqual(re.findall(r"<td>(.*?)</td>", cells(PAGE, f"<td>{shown}</td>"))[1:], expected, shown)
+
+    def test_worked_two_book_cases_match_the_fixtures(self):
+        bridge = next(row for row in fixture("k3_r4_bridge.csv") if row["case_id"] == "V01")
+        for column in ("qty_effect", "price_effect", "fx_effect"):
+            self.assertIn(f"{float(bridge[column]):,.2f}", PAGE)
+        self.assertIn(f"{float(bridge['mv_ibor_usd']) - float(bridge['mv_abor_usd']):,.2f}", PAGE)
+        with (LAB / "crw-simulator/src/main/resources/catalogue/book_expected.csv").open(encoding="utf-8", newline="") as handle:
+            rows = [row for row in csv.DictReader(handle) if row["case_id"] == "E07" and row["recon_type"] == "R5" and row["outcome"] == "BREAK" and row["stage"] == "BASE"]
+        first = [(row["reason_code"], row["usd_effect"]) for row in rows if row["as_of_date"] == "2026-12-24"]
+        later = sorted(row["reason_code"] for row in rows if row["as_of_date"] == "2026-12-28")
+        self.assertEqual(first, [("LOT_RELIEF_METHOD_MISMATCH", "800.00")])
+        self.assertEqual(later, ["BOOK_COST_DIFF", "MISSING_EXTERNAL", "MISSING_INTERNAL"])
 
     def test_authorship_is_verbatim_from_the_readme(self):
         section = README.split("## Authorship", 1)[1].split("\n## ", 1)[0].replace("`", "")

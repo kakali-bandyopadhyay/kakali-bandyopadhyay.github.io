@@ -63,9 +63,7 @@ class CloseReconCardCheck(unittest.TestCase):
 
     def test_card_numbers_are_in_the_source_files(self):
         pairs = (("29 day-one", "29/29 rows"), ("18 break-ageing", "18/18 rows"), ("104 sign-off", "104/104 rows"),
-                 ("217 tests", "217 total, 0 failed"), ("20,000 records", "20,000 generated records per run"),
-                 ("29–47 s to under 1 s", "29–47 s to under 1 s"), ("one timed run per record type", "one timed run per type"),
-                 ("single workstation", "single workstation"))
+                 ("361 tests", "361 total, 0 failed"), ("2,422 rows for seed 42", "Seeds 42 / 7 / 1234: 2,422 / 2,562 / 2,511 labelled rows, 0 differences"))
         for shown, source in pairs:
             self.assertIn(shown, self.panel)
             self.assertIn(source, FINDINGS)
@@ -77,8 +75,13 @@ class CloseReconCardCheck(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("build_crw_card_chart", ROOT / "scripts/build_crw_card_chart.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        saved = (ROOT / "assets/img/close-recon-workbench-card.svg").read_text(encoding="utf-8")
-        self.assertEqual(saved, module.render(module.load()))
+        data = module.load()
+        for name, panels in module.PANELS.items():
+            saved = (ROOT / f"assets/img/close-recon-workbench-{name}.svg").read_text(encoding="utf-8")
+            self.assertEqual(saved, module.render(data, panels), name)
+        bridge = data["bridge"]
+        for value, reason in (("qty_effect", "QTY_DIFF"), ("price_effect", "PRICE_DIFF"), ("fx_effect", "FX_RATE_DIFF")):
+            self.assertIn(f"{float(bridge[value]):,.2f} ({data['owners'][reason]})", self.panel)
         self.assertIn('src="assets/img/close-recon-workbench-card.svg"', self.panel)
 
     def test_banned_and_firm_terms_absent(self):

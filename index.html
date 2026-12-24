@@ -218,13 +218,13 @@
 <div class="feature-panel" data-feature-panel="operations" hidden>
   <h2>Featured build</h2>
   <div class="card feature feature-build">
-    <img src="assets/img/close-recon-workbench-card.svg" style="aspect-ratio:auto" alt="Two panels from the synthetic break fixture. Break timeline for 23 to 29 December: break 1 has been open for 3 business days, break 2 was resolved and came back, breaks 3 and 4 are resolved, break 5 is new; on 28 December the feed was incomplete, so no break was resolved. Below, the sign-off steps: prepare, review, then approve and lock, by three different people.">
+    <img src="assets/img/close-recon-workbench-card.svg" style="aspect-ratio:auto" alt="Two panels from the synthetic fixtures. Break timeline for 23 to 29 December: break 1 has been open for 3 business days, break 2 was resolved and came back, breaks 3 and 4 are resolved, break 5 is new; on 28 December the feed was incomplete, so no break was resolved. Below, a worked example: the two books differ by USD 6,090.10, of which quantity explains 5,447.10 (Trade Support), price 542.00 (Pricing) and the FX rate 101.00 (Treasury).">
     <div class="feature-copy">
       <span class="tag">Fund operations</span><span class="tag">Reconciliation</span><span class="tag">Java</span><span class="tag">Kafka</span><span class="tag">Synthetic data</span>
       <h3>Close recon workbench: is this fund close ready to sign?</h3>
-      <p><strong>Problem</strong> A daily fund close is only as good as the match between internal, custodian and prime-broker records – and a late or corrected feed can undo a close people have already started to sign.</p>
-      <p><strong>What it does</strong> A Java 25 / Spring Boot 4.1.2 service takes position, cash and trade feeds through Kafka, checks that they are complete, matches them in fixed passes and ages every open break in business days. Three different people prepare, review and approve each close. A complete set of new data before the lock restarts the sign-off; late data after it needs a reopen or a carry-forward. Each sign-off step is written to a hash-linked audit chain.</p>
-      <p><strong>Evidence</strong> Matches its fixture workbook on all 29 day-one matching rows, 18 break-ageing rows and 104 sign-off transitions. 217 tests, with PostgreSQL and Kafka in containers. The cross-date race tests fail with the fund lock switched off and pass with it on. Indexing the matcher cut 20,000 records from 29–47 s to under 1 s (one timed run per record type, single workstation). Synthetic data.</p>
+      <p><strong>Problem</strong> A daily fund close is only as good as the match between internal, accounting, custodian and prime-broker records. A total difference does not say why the books disagree or who should fix it, and a late feed can undo a close people have already started to sign.</p>
+      <p><strong>What it does</strong> A Java 25 / Spring Boot 4.1.2 service takes the feeds through Kafka, checks that they are complete and matches positions, cash, trades and tax lots. Between the internal and accounting books, it splits each value difference into quantity, price and FX, recognises when a sale was relieved with different methods, and flags timing breaks that are overdue. Every cause is its own break, with an age and an owner team. Three different people sign each close; late data after the lock needs a reopen or a carry-forward.</p>
+      <p><strong>Evidence</strong> Matches its fixture workbook on all 29 day-one matching rows, 18 break-ageing rows and 104 sign-off transitions. The two-book scenario equals its labelled truth for three seeds (2,422 rows for seed 42), as expected by construction. 361 tests, with PostgreSQL and Kafka in containers. The cross-date race tests fail with the fund lock switched off and pass with it on. Synthetic data.</p>
       <p class="links">
         <a href="case-studies/close-recon-workbench.html">Case study</a>
         <a href="https://github.com/kakali-bandyopadhyay/close-recon-workbench/blob/main/FINDINGS.md">Findings</a>
@@ -312,7 +312,7 @@
   <div class="card" data-tracks="operations engineering" data-featured-track="operations">
     <span class="tag">Fund operations</span><span class="tag">Java</span><span class="tag">Kafka</span><span class="tag">Synthetic data</span>
     <h3>Close recon workbench</h3>
-    <p>Java service for a daily fund close: matches internal, custodian and prime-broker feeds, ages the breaks and takes each close through a three-person sign-off with a hash-linked audit chain.</p>
+    <p>Java service for a daily fund close: matches internal, custodian and prime-broker feeds, reconciles tax lots and valuation with the accounting book, ages the breaks and takes each close through a three-person sign-off with a hash-linked audit chain.</p>
     <p class="links">
       <a href="case-studies/close-recon-workbench.html">Case study</a>
       <a href="https://github.com/kakali-bandyopadhyay/close-recon-workbench/blob/main/FINDINGS.md">Findings</a>

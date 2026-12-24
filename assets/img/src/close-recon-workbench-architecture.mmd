@@ -1,7 +1,7 @@
 flowchart LR
   subgraph IN["1 · Intake"]
     direction TB
-    F[["Position, cash,<br/>trade feeds"]] --> I["Validate and<br/>deduplicate"]
+    F[["Position, cash, trade<br/>and two-book feeds"]] --> I["Validate and<br/>deduplicate"]
     M[["Batch<br/>manifests"]] --> I
     I --> S[("Immutable<br/>staging")]
     I -.->|"invalid"| D[["Dead-letter<br/>topics"]]
@@ -9,7 +9,7 @@ flowchart LR
   subgraph RE["2 · Reconcile"]
     direction TB
     R["Run: ID is a hash<br/>of its inputs"] --> Q["Data-quality checks"]
-    Q --> T["Matcher"]
+    Q --> T["Matcher, tax lots<br/>and valuation"]
     T --> G["Break episodes<br/>and ageing"]
   end
   subgraph SO["3 · Sign off"]
