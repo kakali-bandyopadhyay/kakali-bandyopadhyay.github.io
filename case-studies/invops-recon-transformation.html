@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a reconciliation transformation pay for itself? · case study</title>
+<meta name="description" content="An investment-operations case study on synthetic data: five daily reconciliations, a target operating model, break ownership, a staged roadmap and a business case with a break-even volume.">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261119p1">
+<style>
+.cs-hero{background:linear-gradient(135deg,#0c3340 0%,#145a6e 55%,#22809a 100%)}
+.cs-chips span{white-space:nowrap}
+.cs-main .glance .p-card{border-top:4px solid var(--flow)}
+.cs-main .glance .p-num{display:block;font-size:18px;line-height:1.2;font-weight:700;color:var(--flow)}
+.cs-main .glance .p-lbl{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.approach-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.approach-card p{margin:7px 0 0}
+.overview-figure{max-width:520px;margin:14px auto 6px}
+.overview-figure img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0 18px;-webkit-overflow-scrolling:touch}
+.table-scroll table{min-width:760px;margin:0}
+.table-scroll.compact table{min-width:0}
+.table-scroll th{position:sticky;top:0;background:var(--card)}
+.evidence-register{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.evidence-register dt,.evidence-register dd{margin:0;padding:9px 11px;border-bottom:1px solid var(--line)}
+.evidence-register dt{font-weight:700;background:var(--accent-bg);color:var(--accent)}
+.evidence-register dd{overflow-wrap:anywhere}
+@media(max-width:600px){.evidence-register{grid-template-columns:1fr}.evidence-register dt{border-bottom:0;padding-bottom:2px}.evidence-register dd{padding-top:3px}}
+@media(max-width:600px){.approach-cards{grid-template-columns:minmax(0,1fr)}}
+.table-scroll.wide{padding:8px;background:#fff}
+.table-scroll.wide img{display:block;width:100%;min-width:820px;height:auto;border:0}
+</style>
+</head>
+<body>
+<header class="cs-hero">
+<div class="cs-hero-inner">
+<nav><a href="/?track=operations">← Portfolio</a></nav>
+<span class="cs-pill">Case study · simulated scenario · synthetic data · worked example</span>
+<h1>When does a reconciliation transformation pay for itself?</h1>
+<p class="cs-lede">Manual items would fall from 450 to 150 a day, releasing 3.00 FTE of analyst time. The case breaks even at 8,007 records a day, 1.46 times the volume assumed here, so the first step is to measure the real baseline.</p>
+<div class="cs-chips"><span>Target operating model</span><span>Reconciliation</span><span>Exception management</span><span>IBOR / ABOR</span><span>Business case</span><span>Controls</span><span>Roadmap</span><span>Adoption</span><span>Excel</span><span>Python</span></div>
+<p class="cs-actions">
+  <a class="cs-btn primary" href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation/raw/main/out/invops_business_case.xlsx">Open the business case (Excel)</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation/blob/main/docs/CASE_STUDY.md">Full write-up</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation/blob/main/FINDINGS.md">Findings</a>
+  <a class="cs-btn" href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation">Code</a>
+</p>
+</div>
+</header>
+
+<main class="cs-main">
+<h2 id="problem">The problem</h2>
+<div class="callout lead-problem">
+<p>An investment operations team runs five daily reconciliations. Whatever the spreadsheets cannot match goes into an email queue. A break has no shared reason code, nobody can see how old it is, and the close is signed off by email. Automating all of it sounds obvious. The harder questions are which part of the work would really go away, who would own what is left, and whether the volume justifies the cost.</p>
+</div>
+
+<h2 id="approach">The approach</h2>
+<div class="approach-cards" aria-label="Three steps in the case">
+  <article class="p-card approach-card"><span class="p-num">1 · Define</span><p>Agree one list of 20 reason codes, and name the team that owns each code in each reconciliation.</p></article>
+  <article class="p-card approach-card"><span class="p-num">2 · Design</span><p>Set out the target operating model: process, roles, technology, data, controls and governance.</p></article>
+  <article class="p-card approach-card"><span class="p-num">3 · Decide</span><p>Value the released time, find the break-even volume, and fund the work in waves with an exit test for each.</p></article>
+</div>
+
+<dl class="glance" aria-label="Business case at a glance">
+  <div class="p-card ok"><dt>Manual items a day</dt><dd><span class="p-num">450 → 150</span><span class="p-lbl">of 5,500 records</span></dd></div>
+  <div class="p-card ok"><dt>Time released</dt><dd><span class="p-num">3.00 FTE</span><span class="p-lbl">redeployed, no role removal assumed</span></dd></div>
+  <div class="p-card"><dt>Break-even</dt><dd><span class="p-num">8,007 a day</span><span class="p-lbl">1.46 × the assumed volume</span></dd></div>
+  <div class="p-card"><dt>Three-year NPV</dt><dd><span class="p-num">−140,643</span><span class="p-lbl">USD, at the assumed volume</span></dd></div>
+</dl>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#work">Where the work sits</a><a href="#flow">The proposed flow</a><a href="#owners">Who owns a break</a><a href="#case">The business case</a><a href="#roadmap">Roadmap</a><a href="#adoption">Adoption</a><a href="#numbers">Where the numbers come from</a><a href="#claims">What it does not claim</a>
+</nav>
+
+<h2 id="work">1. Where the manual work sits</h2>
+<div class="overview-figure"><img src="../assets/img/invops-recon-transformation-manual-work.svg" width="400" height="266" alt="Manual items a day, today and proposed: positions 21 and 17, cash 46 and 42, trades 26 and 10, positions between the two books 300 and 50, tax lots 56 and 30."></div>
+<p>Two thirds of today's manual items (66.7%) come from one reconciliation: comparing positions between the front-office book (IBOR) and the accounting book (ABOR). That is also the one whose current match rate, 70%, is an assumption. So the plan measures that rate before any build is funded.</p>
+<p>In the other four, exact matching already clears more than nine records in ten, so better matching rules have less left to remove.</p>
+
+<h2 id="flow">2. From an email queue to a controlled workflow</h2>
+<div class="table-scroll wide" role="region" aria-label="Current and proposed flow, scrolls sideways on small screens" tabindex="0"><img src="../assets/img/invops-recon-transformation-flow.svg" alt="Today: feeds go into a spreadsheet that matches exact records only, then an email queue, a manual fix without an audit trail and sign-off by email. Proposed: a completeness gate, matching in ordered passes, a break with a reason, owner and age, resolution by the owning team, and a four-eyes sign-off that locks the version. AI triage only makes suggestions to the owning team."></div>
+<p>The controls are part of the design from the start:</p>
+<ul>
+  <li>Manual matches and write-offs need a second person. Changes to tolerances and rules go through change control.</li>
+  <li>If a feed is incomplete, the run is blocked and no break is closed automatically.</li>
+  <li>Commentary is required before sign-off when a break is material, cannot be valued, is an unexplained cash difference, or is a timing break past its expected clearance date.</li>
+  <li>AI triage may suggest a cause. A person always resolves the break.</li>
+</ul>
+
+<h2 id="owners">3. Who owns a break</h2>
+<div class="table-scroll" role="region" aria-label="Owning team for each type of break" tabindex="0">
+<table><thead><tr><th>Owning team</th><th>Breaks it resolves</th><th>Reason codes, for example</th></tr></thead><tbody>
+<tr><td>Trade Support</td><td>Quantity and timing differences, and positions or lots missing from one book</td><td><code>QTY_DIFF</code>, <code>TIMING_EXPLAINED</code>, <code>LOT_COST_DIFF</code></td></tr>
+<tr><td>Pricing</td><td>Price differences and missing or invalid valuation inputs</td><td><code>PRICE_DIFF</code>, <code>VALUATION_INPUT_INVALID</code></td></tr>
+<tr><td>Treasury</td><td>Different exchange rates in the two books</td><td><code>FX_RATE_DIFF</code></td></tr>
+<tr><td>Fund Accounting</td><td>Accrued interest, book cost and lot-relief method</td><td><code>ACCRUAL_DIFF</code>, <code>BOOK_COST_DIFF</code>, <code>LOT_RELIEF_METHOD_MISMATCH</code></td></tr>
+<tr><td>Reconciliations team</td><td>Amount, date and balance differences, and unmatched or duplicate records, in positions, cash and trades</td><td><code>AMOUNT_DIFF</code>, <code>VALUE_DATE_DIFF</code>, <code>BALANCE_DIFF</code></td></tr>
+</tbody></table></div>
+<p>The first four rows follow the ownership rules built into the <a href="/case-studies/close-recon-workbench.html">close recon workbench</a>. The last row is this case study's own default for positions, cash and trades. The <a href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation/blob/main/docs/CASE_STUDY.md">write-up</a> lists all 20 codes.</p>
+
+<h2 id="case">4. The business case</h2>
+<div class="overview-figure"><img src="../assets/img/invops-recon-transformation-break-even.svg" width="400" height="248" alt="Three-year net present value rises in a straight line with daily volume: minus 140,643 US dollars at the assumed 5,500 records a day, and zero at 8,007 records a day."></div>
+<p>The released time is worth USD 164,941 a year. Against USD 300,000 to implement and USD 60,000 a year to run, that does not cover the cost within three years at 5,500 records a day. With the same mix of work, it does from 8,007.</p>
+<div class="table-scroll compact" role="region" aria-label="Sensitivity of the three-year value" tabindex="0">
+<table><thead><tr><th>What changes</th><th>Three-year NPV (USD)</th></tr></thead><tbody>
+<tr><td>Base case: adoption of 50%, 85% and 95% in years 1 to 3</td><td>−140,643</td></tr>
+<tr><td>Adoption flat at 60%</td><td>−203,100</td></tr>
+<tr><td>Adoption flat at 80%</td><td>−121,063</td></tr>
+<tr><td>Adoption flat at 95%</td><td>−59,536</td></tr>
+<tr><td>Proposed match rates 5 points lower</td><td>−329,280</td></tr>
+<tr><td>Proposed match rates 5 points higher</td><td>−46,545</td></tr>
+</tbody></table></div>
+<p>None of these changes is enough on its own. The answer depends on volume and on today's real match rates, and both can be measured.</p>
+<div class="callout"><p><strong>Recommendation:</strong> fund the discovery wave first, to measure real match rates and volumes. Go ahead with the build if volume is at or above break-even, or if the control benefits justify the cost on their own. Those benefits (break ageing, repeat breaks, a faster close and lower control risk) are left out of the figures.</p></div>
+
+<h2 id="roadmap">5. Roadmap: each wave has to earn the next</h2>
+<div class="table-scroll" role="region" aria-label="Roadmap waves and exit tests" tabindex="0">
+<table><thead><tr><th>Wave</th><th>Months</th><th>What it delivers</th><th>Exit test</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>Discovery, measured baseline, reason codes, data contracts</td><td>Funding decision against the break-even volume</td></tr>
+<tr><td>1</td><td>2–4</td><td>Positions and cash, ageing, analyst workbench</td><td>Match-rate targets met for 20 consecutive business days</td></tr>
+<tr><td>2</td><td>4–7</td><td>Trades, the two books, tax lots, four-eyes sign-off, audit chain</td><td>A month-end with every approval four-eyes and no sign-off by email</td></tr>
+<tr><td>3</td><td>7–9</td><td>AI triage, scale-out, last spreadsheets retired</td><td>AI passes a held-out evaluation, and analysts accept at least 70% of its suggestions</td></tr>
+</tbody></table></div>
+<p>The workbook also holds the backlog (four epics, twelve stories with acceptance criteria) and a RAID register with an owner and mitigation for each risk.</p>
+
+<h2 id="adoption">6. Adoption and governance</h2>
+<ul>
+  <li><strong>Roles change.</strong> Reconciliation analysts become exception investigators, so the change plan starts with an impact assessment for each role.</li>
+  <li><strong>Trust is a listed risk.</strong> Analysts would see the evidence behind each match, practise in a sandbox with synthetic breaks, and run old and new side by side before a spreadsheet is retired.</li>
+  <li><strong>Adoption is a release condition.</strong> 10 of the 13 KPIs on the scorecard act as release gates, including weekly active users at 90% of licensed users.</li>
+  <li><strong>Decisions have a home.</strong> A monthly steering committee reviews the scorecard and the RAID register.</li>
+</ul>
+
+<h2 id="numbers">7. Where the numbers come from</h2>
+<p>Nine of the ten match rates, and the share of repeat breaks, come from two simulated runs of the close recon workbench:</p>
+<div class="table-scroll" role="region" aria-label="Match rates used in the business case" tabindex="0">
+<table><thead><tr><th>Reconciliation</th><th>Records a day (assumed)</th><th>Match rate today</th><th>Proposed match rate</th></tr></thead><tbody>
+<tr><td>Positions</td><td>1,500</td><td>98.57%</td><td>98.84%</td></tr>
+<tr><td>Cash</td><td>600</td><td>92.31%</td><td>92.94%</td></tr>
+<tr><td>Trades</td><td>900</td><td>97.12%</td><td>98.88%</td></tr>
+<tr><td>Positions between the two books</td><td>1,000</td><td>70% (assumption)</td><td>94.99%</td></tr>
+<tr><td>Tax lots between the two books</td><td>1,500</td><td>96.26%</td><td>98.02%</td></tr>
+</tbody></table></div>
+<ul>
+  <li>"Today" is a stand-in: only the workbench's exact-match pass is counted. It is not a measurement of a real team.</li>
+  <li>Volumes, handling times, costs and adoption are assumptions, and are labelled that way in the workbook.</li>
+  <li>The first version of this case used illustrative match rates and showed a positive value of USD 295,045. The run results replaced nine of them, the value turned negative, and the recommendation changed to measuring first. Both versions are in the <a href="https://github.com/kakali-bandyopadhyay/invops-recon-transformation/blob/main/FINDINGS.md">findings</a>.</li>
+  <li>26 automated tests check the workbook against its inputs, and the text against the workbook.</li>
+</ul>
+
+<h2 id="claims">8. What it does not claim</h2>
+<ul>
+  <li>The match rates reflect the breaks planted in the simulator. They are not a benchmark, and they come from one simulator seed.</li>
+  <li>Capacity value is the worth of released analyst time, not a cash saving.</li>
+  <li>Close-cycle time and long break ageing are not measured. A four-day simulation cannot show either.</li>
+  <li>The programme is a proposal. No team has run it.</li>
+</ul>
+
+<p>Designed by Kakali Bandyopadhyay; workbook and pack built with an AI coding agent from a written brief.</p>
+<p class="note">Simulated scenario with synthetic run results and stated assumptions. It does not describe any firm's process, data or policy.</p>
+<footer>Investment operations reconciliation study · <a href="/?track=operations">Portfolio</a></footer>
+</main>
+</body>
+</html>

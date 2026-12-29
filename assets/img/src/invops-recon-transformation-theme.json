@@ -1,0 +1,24 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial,Helvetica,sans-serif",
+    "fontSize": "16px",
+    "primaryColor": "#e8f2f5",
+    "primaryTextColor": "#123540",
+    "primaryBorderColor": "#145a6e",
+    "lineColor": "#145a6e",
+    "secondaryColor": "#e8f2f5",
+    "tertiaryColor": "#ffffff",
+    "background": "#ffffff"
+  },
+  "flowchart": {
+    "wrappingWidth": 150,
+    "rankSpacing": 34,
+    "nodeSpacing": 16,
+    "padding": 8,
+    "subGraphTitleMargin": {
+      "top": 4,
+      "bottom": 16
+    }
+  }
+}

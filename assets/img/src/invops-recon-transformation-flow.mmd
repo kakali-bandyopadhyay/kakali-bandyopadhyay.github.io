@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph TODAY["Today in the scenario"]
+    direction LR
+    A["Custodian and<br/>prime-broker feeds"] --> B["Spreadsheet,<br/>exact match only"] --> C["Email queue"] --> D["Manual fix,<br/>no audit trail"] --> E["Sign-off<br/>by email"]
+  end
+  subgraph NEXT["Proposed"]
+    direction LR
+    F["Completeness<br/>gate"] --> G["Matching in<br/>ordered passes"] --> H["Break with reason,<br/>owner and age"] --> I["Owning team<br/>resolves"] --> J["Four-eyes<br/>sign-off, locked"]
+    K["AI triage suggests"] -.-> I
+  end
+  TODAY ==> NEXT
+  classDef pain fill:#fbe9e9,stroke:#a12a2a,color:#1d2433
+  classDef good fill:#e7f4ec,stroke:#1e7a46,color:#1d2433
+  classDef ai fill:#fff1d6,stroke:#8a5300,color:#1d2433
+  class C,D,E pain
+  class J good
+  class K ai
